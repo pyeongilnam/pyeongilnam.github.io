@@ -1,0 +1,191 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" /><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="이미지 가로 세로 픽셀 크기와 화질을 조절하고 JPG, PNG, WebP로 변환하는 무료 이미지 크기 조절기"><title>이미지 크기 조절기 | Image Resizer</title></head><body style="margin:0;padding:16px;background:#f4f8f7"><div style="max-width:1060px;margin:0 auto 12px;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif"><a href="./" style="color:#0f766e;font-weight:700;text-decoration:none">← 업무 계산기 홈</a> <span style="color:#666">· CBM · 시차 · 인코텀즈 · 수입원가</span></div><style>
+.ir26{--ink:#173744;--muted:#55717b;--line:#d6e4e5;--green:#166b5b;max-width:1000px;margin:20px auto;font:15px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;color:var(--ink);box-sizing:border-box;text-align:left}
+.ir26 *{box-sizing:border-box}
+.ir26 h2,.ir26 h3,.ir26 p{margin:0}
+.ir26 button,.ir26 input,.ir26 select{font:inherit}
+.ir26 [hidden]{display:none!important}
+.ir26 .ir-top{background:#f5faf8;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:16px 16px 0 0;padding:22px 24px}
+.ir26 h2{font-size:clamp(25px,4vw,34px);line-height:1.2;letter-spacing:-.035em;color:var(--ink);font-weight:800}
+.ir26 .ir-top p{color:var(--muted);font-size:14px;margin-top:6px}
+.ir26 .ir-body{background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:22px 24px}
+.ir26 .ir-drop{border:2px dashed #9ec7ba;background:#f7fbf9;border-radius:13px;padding:25px 16px;text-align:center;transition:background .15s,border-color .15s}
+.ir26 .ir-drop.ir-hover{border-color:var(--green);background:#e5f5ee}
+.ir26 .ir-drop strong{display:block;margin:0 0 5px;font-size:17px}
+.ir26 .ir-drop p{color:var(--muted);font-size:13px;margin-bottom:13px}
+.ir26 button{border:1px solid #cddddd;border-radius:9px;padding:9px 14px;background:#fff;color:var(--ink);cursor:pointer;font-size:13px;font-weight:750}
+.ir26 button:hover:not(:disabled){background:#e8f6f0}
+.ir26 button:disabled{cursor:not-allowed;opacity:.5}
+.ir26 button:focus-visible,.ir26 input:focus-visible,.ir26 select:focus-visible{outline:2px solid #2b9d85;outline-offset:2px}
+.ir26 .ir-primary{background:var(--green);border-color:var(--green);color:#fff}
+.ir26 .ir-primary:hover:not(:disabled){background:#0c5748}
+.ir26 .ir-upload-icon{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:12px;background:#e1f2e9;color:var(--green);font-size:27px;line-height:1}
+.ir26 .ir-fileline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#f9fcfc}
+.ir26 .ir-name{font-weight:750;word-break:break-word;font-size:13px}
+.ir26 .ir-sub{font-size:12px;color:var(--muted)}
+.ir26 .ir-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.76fr);gap:16px;margin-top:16px;align-items:start}
+.ir26 .ir-previews{display:grid;gap:10px;min-width:0}
+.ir26 .ir-preview-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.ir26 .ir-preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:9px 12px;background:#f6faf9}
+.ir26 .ir-preview-head strong{color:var(--ink)}
+.ir26 .ir-preview-head span{font-size:12px;color:var(--muted);text-align:right}
+.ir26 .ir-preview{height:206px;display:grid;place-items:center;overflow:hidden;background-color:#f1f5f4;background-image:linear-gradient(45deg,#e4ebe9 25%,transparent 25%),linear-gradient(-45deg,#e4ebe9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e4ebe9 75%),linear-gradient(-45deg,transparent 75%,#e4ebe9 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0px;padding:8px}
+.ir26 .ir-preview img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.ir26 .ir-empty{padding:12px;border-radius:8px;background:#ffffffdf;font-size:13px;color:var(--muted);text-align:center}
+.ir26 .ir-settings{border-radius:12px;border:1px solid var(--line);padding:16px;background:#fff;min-width:0}
+.ir26 .ir-settings h3{font-size:17px;font-weight:800;margin-bottom:13px;color:var(--ink)}
+.ir26 .ir-label{display:block;color:#254c54;font-weight:700;font-size:13px;margin-bottom:5px}
+.ir26 .ir-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ir26 input[type=number],.ir26 select{width:100%;height:42px;background:#fbfdfc;border:1px solid #cbdcdb;border-radius:8px;padding:9px 10px;min-width:0;color:var(--ink)}
+.ir26 .ir-check{display:flex;align-items:center;gap:7px;font-size:13px;color:#38585f;margin:12px 0}
+.ir26 input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:0}
+.ir26 .ir-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0 13px}
+.ir26 .ir-presets button{padding:6px;font-size:12px}
+.ir26 .ir-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ir26 .ir-field{margin-bottom:13px}
+.ir26 input[type=range]{width:100%;accent-color:var(--green)}
+.ir26 .ir-hint{font-size:12px;color:var(--muted);margin-top:4px}
+.ir26 .ir-settings-actions{display:grid;gap:8px;margin-top:15px}
+.ir26 .ir-settings-actions button{width:100%;min-height:42px}
+.ir26 .ir-status{color:#75511a;font-size:13px;margin:12px 0 0;padding:9px 12px;border:1px solid #efd9bc;background:#fff7e8;border-radius:8px}
+.ir26 .ir-status.ir-ok{background:#e8f5ed;border-color:#c4e2d3;color:#17634e}
+.ir26 .ir-mini-result{padding:10px 11px;background:#f0f7f5;border-radius:8px;font-size:12px;font-weight:650;color:#286958;margin-top:12px}
+.ir26 .ir-footer{font-size:12px;color:var(--muted);line-height:1.55;margin-top:14px}
+@media(max-width:700px){.ir26 .ir-work{grid-template-columns:1fr}.ir26 .ir-top,.ir26 .ir-body{padding:17px}.ir26 .ir-previews{order:2;grid-template-columns:1fr 1fr}.ir26 .ir-settings{order:1}.ir26 .ir-preview{height:155px}}
+@media(max-width:410px){.ir26 .ir-previews{grid-template-columns:1fr}.ir26 .ir-preview{height:170px}.ir26 .ir-top,.ir26 .ir-body{padding:13px}}
+</style>
+<section class="ir26" aria-label="이미지 크기 조절기">
+  <div class="ir-top"><h2>이미지 크기 조절기</h2><p>사진 크기와 용량을 변경하고 원하는 이미지 형식으로 저장하세요.</p></div>
+  <div class="ir-body">
+    <div class="ir-drop" data-ir-drop>
+      <div class="ir-upload-icon" aria-hidden="true">↑</div>
+      <strong>이미지 선택 또는 여기에 끌어놓기</strong>
+      <p>JPG · PNG · WebP / 최대 30 MB</p>
+      <button type="button" class="ir-primary" data-ir-pick>이미지 선택</button>
+      <input type="file" data-ir-file accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp" hidden>
+    </div>
+    <div class="ir-fileline" data-ir-fileline hidden><div><div class="ir-name" data-ir-name></div><div class="ir-sub" data-ir-fileinfo></div></div><button type="button" data-ir-reset>다른 이미지</button></div>
+    <div class="ir-status" data-ir-status role="status" hidden></div>
+    <div class="ir-work" data-ir-work hidden>
+      <div class="ir-previews">
+        <div class="ir-preview-card"><div class="ir-preview-head"><strong>원본</strong><span data-ir-before-info></span></div><div class="ir-preview"><img data-ir-original alt="원본 이미지 미리보기"></div></div>
+        <div class="ir-preview-card"><div class="ir-preview-head"><strong>변경 후</strong><span data-ir-after-info>변경 전</span></div><div class="ir-preview"><div class="ir-empty" data-ir-empty>크기와 형식을 설정한 후<br>이미지 변환을 클릭하세요.</div><img data-ir-result alt="변환된 이미지 미리보기" hidden></div></div>
+      </div>
+      <div class="ir-settings">
+        <h3>크기 및 저장 설정</h3>
+        <div class="ir-grid"><div><label class="ir-label" for="ir26-width">가로 (px)</label><input type="number" min="1" max="8192" step="1" id="ir26-width" data-ir-width></div><div><label class="ir-label" for="ir26-height">세로 (px)</label><input type="number" min="1" max="8192" step="1" id="ir26-height" data-ir-height></div></div>
+        <label class="ir-check"><input type="checkbox" data-ir-lock checked> 원본 가로·세로 비율 유지</label>
+        <p class="ir-label">원본 대비 크기</p><div class="ir-presets"><button type="button" data-ir-pct="25">25%</button><button type="button" data-ir-pct="50">50%</button><button type="button" data-ir-pct="75">75%</button><button type="button" data-ir-pct="100">100%</button></div>
+        <div class="ir-field"><label class="ir-label" for="ir26-format">저장 형식</label><select id="ir26-format" data-ir-format><option value="image/jpeg">JPG (JPEG)</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <div class="ir-field"><div class="ir-row"><label class="ir-label" for="ir26-quality">화질 (용량 압축)</label><strong data-ir-quality-label>85%</strong></div><input type="range" min="10" max="100" step="1" value="85" id="ir26-quality" data-ir-quality><p class="ir-hint" data-ir-quality-hint>화질을 낮추면 파일 크기가 작아질 수 있습니다.</p></div>
+        <div class="ir-settings-actions"><button type="button" class="ir-primary" data-ir-convert>이미지 변환</button><button type="button" data-ir-download disabled>변환 이미지 다운로드</button></div>
+        <div class="ir-mini-result" data-ir-summary hidden></div>
+      </div>
+    </div>
+    <p class="ir-footer">파일은 이 도구에서 서버로 업로드되지 않으며 브라우저 내부에서 변환합니다. JPG는 투명 영역을 흰색으로 채우고 PNG는 무손실 형식입니다. 출력 한도는 한 변 8,192px 및 총 3,200만 픽셀입니다. 화질·형식에 따라 파일 용량이 줄지 않을 수도 있습니다. 색상·메타데이터는 원본과 다를 수 있습니다.</p>
+  </div>
+</section>
+<script>
+(function(){
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const q=s=>root.querySelector("[data-ir-"+s+"]");
+const el={drop:q("drop"),pick:q("pick"),file:q("file"),fileline:q("fileline"),name:q("name"),fileinfo:q("fileinfo"),reset:q("reset"),status:q("status"),work:q("work"),original:q("original"),result:q("result"),empty:q("empty"),before:q("before-info"),after:q("after-info"),width:q("width"),height:q("height"),lock:q("lock"),format:q("format"),quality:q("quality"),qualityLabel:q("quality-label"),qualityHint:q("quality-hint"),convert:q("convert"),download:q("download"),summary:q("summary")};
+const MAX_SIDE=8192, MAX_PIXELS=32000000, MAX_FILE=30*1024*1024;
+const SUPPORTED=["image/jpeg","image/png","image/webp"];
+const exts={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+let source=null, result=null, sourceURL=null, outputURL=null, loadVersion=0, renderVersion=0;
+function sizeText(n){if(n<1024)return n+" B";if(n<1024*1024)return (n/1024).toFixed(1)+" KB";return (n/(1024*1024)).toFixed(2)+" MB";}
+function dimensions(w,h){return w.toLocaleString("ko-KR")+" × "+h.toLocaleString("ko-KR")+" px";}
+function message(text,success=false){el.status.textContent=text;el.status.hidden=!text;el.status.classList.toggle("ir-ok",success);}
+function invalidate(clearStatus=true){renderVersion++;result=null;if(outputURL){URL.revokeObjectURL(outputURL);outputURL=null;}el.result.removeAttribute("src");el.result.hidden=true;el.empty.hidden=false;el.after.textContent="변경 전";el.summary.hidden=true;el.download.disabled=true;el.convert.disabled=!source;el.convert.textContent="이미지 변환";if(clearStatus)message("");}
+function clear(){loadVersion++;source=null;if(sourceURL){URL.revokeObjectURL(sourceURL);sourceURL=null;}el.original.removeAttribute("src");el.file.value="";el.work.hidden=true;el.fileline.hidden=true;el.drop.hidden=false;invalidate();el.width.value="";el.height.value="";el.lock.checked=true;}
+function outputLimit(w,h){return Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w<=MAX_SIDE&&h<=MAX_SIDE&&w*h<=MAX_PIXELS;}
+function scaledToFit(w,h,pct){const factor=Math.min(pct/100,MAX_SIDE/w,MAX_SIDE/h,Math.sqrt(MAX_PIXELS/(w*h)));return [Math.max(1,Math.floor(w*factor)),Math.max(1,Math.floor(h*factor))];}
+function updateQuality(){const png=el.format.value==="image/png";el.quality.disabled=png;el.qualityLabel.textContent=png?"무손실":el.quality.value+"%";el.qualityHint.textContent=png?"PNG는 화질 슬라이더가 적용되지 않습니다.":"화질을 낮추면 파일 크기가 작아질 수 있습니다.";}
+function inputSize(which){
+ if(!source)return;
+ invalidate();
+ if(el.lock.checked){
+  if(which==="w"){const n=Number(el.width.value);if(Number.isFinite(n)&&n>0)el.height.value=String(Math.max(1,Math.round(n*source.h/source.w)));}
+  else{const n=Number(el.height.value);if(Number.isFinite(n)&&n>0)el.width.value=String(Math.max(1,Math.round(n*source.w/source.h)));}
+ }
+}
+function setPercent(pct){
+ if(!source)return;
+ invalidate();const f=pct/100;el.width.value=String(Math.max(1,Math.round(source.w*f)));el.height.value=String(Math.max(1,Math.round(source.h*f)));
+}
+function validFile(file){return SUPPORTED.includes(file.type)||((!file.type||file.type==="application/octet-stream")&&/\.(jpe?g|png|webp)$/i.test(file.name));}
+async function loadFile(file){
+ if(!file)return;
+ clear();
+ if(!validFile(file)){message("JPG, PNG 또는 WebP 이미지 파일을 선택하세요.");return;}
+ if(file.size<=0||file.size>MAX_FILE){message("파일 용량은 0보다 크고 30 MB 이하여야 합니다.");return;}
+ const myLoad=++loadVersion;
+ message("이미지를 불러오는 중입니다…");
+ let url;
+ try{
+  url=URL.createObjectURL(file);
+  const img=new Image();
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error("이미지를 읽을 수 없습니다. 파일이 손상되지 않았는지 확인하세요."));img.src=url;});
+  if(myLoad!==loadVersion){URL.revokeObjectURL(url);return;}
+  const w=img.naturalWidth,h=img.naturalHeight;
+  if(!w||!h||w*h>64000000)throw Error("원본 이미지가 너무 크거나 올바르지 않습니다. 6,400만 픽셀 이하 이미지를 사용하세요.");
+  source={file,img,w,h}; sourceURL=url;
+  el.original.src=url;el.name.textContent=file.name;el.fileinfo.textContent=dimensions(w,h)+" · "+sizeText(file.size);el.before.textContent=dimensions(w,h);
+  el.drop.hidden=true;el.fileline.hidden=false;el.work.hidden=false;
+  const sz=outputLimit(w,h)?[w,h]:scaledToFit(w,h,100);
+  el.width.value=String(sz[0]);el.height.value=String(sz[1]);
+  el.lock.checked=true;el.format.value=SUPPORTED.includes(file.type)?file.type:/\.png$/i.test(file.name)?"image/png":/\.webp$/i.test(file.name)?"image/webp":"image/jpeg";
+  el.quality.value="85";updateQuality();invalidate();
+  if(sz[0]!==w||sz[1]!==h)message("원본이 출력 크기 한도를 초과하여 가능한 범위로 초기 크기를 줄였습니다.");
+ }catch(err){
+  if(myLoad===loadVersion){source=null;sourceURL=null;el.drop.hidden=false;el.fileline.hidden=true;el.work.hidden=true;message(err.message||"이미지를 불러올 수 없습니다.");}
+  if(url)URL.revokeObjectURL(url);
+ }
+}
+async function convert(){
+ if(!source)return;
+ const w=Number(el.width.value),h=Number(el.height.value),mime=el.format.value,quality=Number(el.quality.value)/100;
+ if(!outputLimit(w,h)){message("가로·세로는 1~8,192px의 정수이며 총 3,200만 픽셀 이하여야 합니다.");return;}
+ invalidate();const myRender=renderVersion;const src=source;
+ el.convert.disabled=true;el.convert.textContent="변환 중…";message("이미지를 변환하는 중입니다…");
+ let canvas;
+ try{
+  canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext("2d");if(!ctx)throw Error("현재 브라우저에서 이미지 변환을 지원하지 않습니다.");
+  if(mime==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);}
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(src.img,0,0,w,h);
+  const blob=await new Promise((resolve,reject)=>{canvas.toBlob(b=>b?resolve(b):reject(Error("변환에 실패했습니다. 이미지 크기를 줄여 다시 시도하세요.")),mime,mime==="image/png"?undefined:quality);});
+  if(myRender!==renderVersion)return;
+  if(blob.type!==mime)throw Error("이 브라우저는 선택한 저장 형식을 지원하지 않습니다. JPG 또는 PNG를 선택하세요.");
+  const base=src.file.name.replace(/\.[^.]*$/,"")||"image";
+  outputURL=URL.createObjectURL(blob);result={blob,w,h,mime,name:base+"_"+w+"x"+h+"."+exts[mime]};
+  el.result.src=outputURL;el.result.hidden=false;el.empty.hidden=true;
+  el.after.textContent=dimensions(w,h);el.download.disabled=false;el.summary.hidden=false;
+  const diff=(1-blob.size/src.file.size)*100;
+  el.summary.textContent=sizeText(src.file.size)+" → "+sizeText(blob.size)+" · "+(Math.abs(diff)<0.05?"거의 동일":Math.abs(diff).toFixed(1)+"% "+(diff>=0?"감소":"증가"));
+  message("변환이 완료되었습니다. 다운로드를 클릭하세요.",true);
+ }catch(err){if(myRender===renderVersion)message(err.message||"변환 중 문제가 발생했습니다.");}
+ finally{if(canvas){canvas.width=0;canvas.height=0;}if(myRender===renderVersion){el.convert.disabled=false;el.convert.textContent="이미지 변환";}}
+}
+function download(){
+ if(!result||!outputURL)return;
+ const a=document.createElement("a");a.href=outputURL;a.download=result.name;document.body.appendChild(a);a.click();a.remove();
+}
+el.pick.addEventListener("click",()=>el.file.click());
+el.reset.addEventListener("click",()=>{clear();el.file.click();});
+el.file.addEventListener("change",()=>{const file=el.file.files&&el.file.files[0];if(file)loadFile(file);});
+el.drop.addEventListener("dragover",e=>{e.preventDefault();el.drop.classList.add("ir-hover");});
+el.drop.addEventListener("dragleave",()=>el.drop.classList.remove("ir-hover"));
+el.drop.addEventListener("drop",e=>{e.preventDefault();el.drop.classList.remove("ir-hover");const fs=e.dataTransfer&&e.dataTransfer.files;if(fs&&fs.length!==1){message("이미지를 한 번에 한 장씩 선택하세요.");return;}if(fs&&fs[0])loadFile(fs[0]);});
+el.width.addEventListener("input",()=>inputSize("w"));
+el.height.addEventListener("input",()=>inputSize("h"));
+el.lock.addEventListener("change",()=>{if(el.lock.checked)inputSize("w");else invalidate();});
+root.querySelectorAll("[data-ir-pct]").forEach(b=>b.addEventListener("click",()=>setPercent(Number(b.dataset.irPct))));
+el.format.addEventListener("change",()=>{updateQuality();invalidate();});
+el.quality.addEventListener("input",()=>{updateQuality();invalidate();});
+el.convert.addEventListener("click",convert);
+el.download.addEventListener("click",download);
+updateQuality();
+})();
+</script></body></html>
