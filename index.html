@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBM 계산기 · 나라별 시차 계산기</title>
+<meta name="description" content="박스 CBM·컨테이너 적재 개수 계산과 한국 시간 기준 나라별 시차 계산을 한 페이지에서.">
+<style>
+:root{color-scheme:light}
+*{color:#000 !important}
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#222}
+.wrap{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;margin:0 0 18px;text-align:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.tabs button{padding:14px 12px;border-radius:12px;border:2px solid #ddd;background:#fff;color:#000;cursor:pointer;text-align:left}
+.tabs button .t{font-size:16px;font-weight:700}
+.tabs button .d{font-size:12px;color:#333;margin-top:2px}
+.tabs button.on{background:#ccfbf1;color:#000;border-color:#0f766e}
+.tabs button.on .d{color:#333}
+.pick{font-size:13px;color:#888;margin-bottom:8px}
+.sub{color:#666;font-size:14px;margin-bottom:16px}
+.units{display:flex;gap:8px;margin-bottom:14px}
+.units button{flex:1;padding:9px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.units button.on{background:#ccfbf1;color:#000;border-color:#0f766e}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+label{font-size:13px;color:#555}
+input,select{width:100%;box-sizing:border-box;margin-top:5px;padding:11px;border-radius:8px;border:1px solid #ddd;font-size:16px;background:#fff}
+label.block{display:block;margin-bottom:14px}
+.result{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:12px;padding:18px;font-size:15px;line-height:2}
+.result.center{text-align:center;line-height:1.5}
+.result .base{font-size:13px;color:#888}
+.result .name{font-size:16px;font-weight:600;margin-top:10px}
+.result .time{font-size:28px;font-weight:700;margin:6px 0}
+.result .off{font-size:14px;color:#666}
+.note{font-size:12px;color:#888;margin-top:14px;line-height:1.6}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>업무 계산기</h1>
+<div class="pick">계산기를 선택하세요 (2개)</div>
+<div class="tabs">
+<button id="tabCbm" class="on"><div class="t">CBM 계산기</div><div class="d">박스 부피·컨테이너 적재</div></button>
+<button id="tabTz"><div class="t">나라별 시차 계산기 ›</div><div class="d">한국 시간 → 현지 시간</div></button>
+</div>
+
+<div id="panelCbm">
+<div class="sub">박스 크기를 입력하면 CBM과 컨테이너 적재 가능 개수를 계산해요.</div>
+<div class="units">
+<button data-unit="cm" class="on">cm</button>
+<button data-unit="m">m</button>
+<button data-unit="mm">mm</button>
+</div>
+<div class="grid">
+<label>가로<input id="cL" type="number" min="0" step="any" value="60"></label>
+<label>세로<input id="cW" type="number" min="0" step="any" value="40"></label>
+<label>높이<input id="cH" type="number" min="0" step="any" value="40"></label>
+<label>수량<input id="cQ" type="number" min="0" step="1" value="100"></label>
+</div>
+<div class="result" id="cbmResult"></div>
+<div class="note">CBM = 가로 × 세로 × 높이 ÷ 1,000,000 (cm 기준). 컨테이너 용적: 20FT 33CBM · 40FT 67CBM · 40HQ 76CBM. 실제 적재 개수는 배치에 따라 달라질 수 있어요.</div>
+</div>
+
+<div id="panelTz" style="display:none">
+<div class="sub">한국 시간을 입력하고 나라를 선택하면 현지 시간이 나와요.</div>
+<label class="block">한국 날짜·시간<input id="tDt" type="datetime-local"></label>
+<button id="tNow" type="button" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;margin:-4px 0 14px">지금 한국 시간으로 맞추기</button>
+<label class="block">나라 선택
+<select id="tCity">
+<optgroup label="아시아">
+<option value="Asia/Tokyo">일본 도쿄</option><option value="Asia/Shanghai">중국 베이징·상하이</option><option value="Asia/Taipei">대만 타이베이</option><option value="Asia/Hong_Kong">홍콩</option><option value="Asia/Manila">필리핀 마닐라</option><option value="Asia/Ho_Chi_Minh">베트남 하노이·호치민</option><option value="Asia/Bangkok">태국 방콕</option><option value="Asia/Jakarta">인도네시아 자카르타</option><option value="Asia/Kuala_Lumpur">말레이시아 쿠알라룸푸르</option><option value="Asia/Singapore">싱가포르</option><option value="Asia/Yangon">미얀마 양곤</option><option value="Asia/Dhaka">방글라데시 다카</option><option value="Asia/Kolkata">인도 델리·뭄바이</option><option value="Asia/Karachi">파키스탄 카라치</option><option value="Asia/Almaty">카자흐스탄 알마티</option><option value="Asia/Tashkent">우즈베키스탄 타슈켄트</option><option value="Asia/Dubai">아랍에미리트 두바이</option><option value="Asia/Riyadh">사우디아라비아 리야드</option><option value="Asia/Tehran">이란 테헤란</option><option value="Asia/Istanbul">튀르키예 이스탄불</option>
+</optgroup>
+<optgroup label="유럽">
+<option value="Europe/London">영국 런던</option><option value="Europe/Paris">프랑스 파리</option><option value="Europe/Berlin">독일 베를린</option><option value="Europe/Madrid">스페인 마드리드</option><option value="Europe/Rome">이탈리아 로마</option><option value="Europe/Amsterdam">네덜란드 암스테르담</option><option value="Europe/Zurich">스위스 취리히</option><option value="Europe/Vienna">오스트리아 빈</option><option value="Europe/Prague">체코 프라하</option><option value="Europe/Warsaw">폴란드 바르샤바</option><option value="Europe/Stockholm">스웨덴 스톡홀름</option><option value="Europe/Moscow">러시아 모스크바</option>
+</optgroup>
+<optgroup label="아메리카">
+<option value="America/New_York" selected>미국 뉴욕 (동부)</option><option value="America/Chicago">미국 시카고 (중부)</option><option value="America/Denver">미국 덴버 (산악)</option><option value="America/Los_Angeles">미국 LA·샌프란시스코 (서부)</option><option value="America/Anchorage">미국 알래스카</option><option value="Pacific/Honolulu">미국 하와이</option><option value="America/Toronto">캐나다 토론토</option><option value="America/Vancouver">캐나다 밴쿠버</option><option value="America/Mexico_City">멕시코 멕시코시티</option><option value="America/Sao_Paulo">브라질 상파울루</option><option value="America/Argentina/Buenos_Aires">아르헨티나 부에노스아이레스</option><option value="America/Santiago">칠레 산티아고</option>
+</optgroup>
+<optgroup label="오세아니아·아프리카">
+<option value="Australia/Sydney">호주 시드니</option><option value="Australia/Perth">호주 퍼스</option><option value="Pacific/Auckland">뉴질랜드 오클랜드</option><option value="Africa/Cairo">이집트 카이로</option><option value="Africa/Johannesburg">남아프리카공화국 요하네스버그</option><option value="Africa/Lagos">나이지리아 라고스</option>
+</optgroup>
+</select></label>
+<div class="result center" id="tzResult"></div>
+<div class="note">서머타임(DST)이 적용되는 나라는 날짜에 따라 시차가 달라지며, 자동으로 반영됩니다.</div>
+</div>
+</div>
+<script>
+var tabC=document.getElementById('tabCbm'),tabT=document.getElementById('tabTz');
+var pC=document.getElementById('panelCbm'),pT=document.getElementById('panelTz');
+function show(cbm,updateHash){
+ pC.style.display=cbm?'block':'none';
+ pT.style.display=cbm?'none':'block';
+ tabC.classList.toggle('on',cbm);
+ tabT.classList.toggle('on',!cbm);
+ tabC.setAttribute('aria-pressed',cbm?'true':'false');
+ tabT.setAttribute('aria-pressed',cbm?'false':'true');
+ document.title=cbm?'CBM 계산기 · 업무 계산기':'나라별 시차 계산기 · 업무 계산기';
+ if(updateHash!==false){try{history.replaceState(null,'',cbm?'#cbm':'#timezone');}catch(e){}}
+}
+tabC.addEventListener('click',function(){show(true);});
+tabT.addEventListener('click',function(){show(false);});
+
+var unit='cm';var factor={cm:1,m:100,mm:0.1};
+function calcCbm(){
+ var L=parseFloat(document.getElementById('cL').value)||0;
+ var W=parseFloat(document.getElementById('cW').value)||0;
+ var H=parseFloat(document.getElementById('cH').value)||0;
+ var Q=Math.max(0,Math.floor(parseFloat(document.getElementById('cQ').value)||0));
+ var f=factor[unit];
+ var one=(L*f)*(W*f)*(H*f)/1000000;
+ var vw=(L*f)*(W*f)*(H*f)/5000;
+ document.getElementById('cbmResult').innerHTML=
+  '박스 1개: <b>'+one.toFixed(4)+' CBM</b><br>총 '+Q+'개: <b>'+(one*Q).toFixed(3)+' CBM</b><br>부피무게(항공 기준): <b>'+vw.toFixed(2)+' kg/개</b><br>컨테이너 적재 가능: 20FT <b>'+(one>0?Math.floor(33/one).toLocaleString():0)+'개</b> · 40FT <b>'+(one>0?Math.floor(67/one).toLocaleString():0)+'개</b> · 40HQ <b>'+(one>0?Math.floor(76/one).toLocaleString():0)+'개</b>';
+}
+document.querySelectorAll('.units button').forEach(function(b){
+ b.addEventListener('click',function(){
+  var next=b.dataset.unit;
+  if(next!==unit){
+   var ratio=factor[unit]/factor[next];
+   ['cL','cW','cH'].forEach(function(id){
+    var el=document.getElementById(id);var v=parseFloat(el.value);
+    if(!isNaN(v)){el.value=String(Math.round(v*ratio*10000)/10000);}
+   });
+  }
+  unit=next;
+  document.querySelectorAll('.units button').forEach(function(x){x.classList.remove('on');});
+  b.classList.add('on');
+  calcCbm();
+ });
+});
+['cL','cW','cH','cQ'].forEach(function(id){document.getElementById(id).addEventListener('input',calcCbm);});
+calcCbm();
+
+var dt=document.getElementById('tDt'),sel=document.getElementById('tCity'),out=document.getElementById('tzResult');
+function fmt(date,tz){return new Intl.DateTimeFormat('ko-KR',{timeZone:tz,month:'long',day:'numeric',weekday:'long',hour:'numeric',minute:'2-digit',hour12:true}).format(date);}
+function renderTz(){
+ var base=dt.value?new Date(dt.value+':00+09:00'):new Date();
+ var tz=sel.value;var name=sel.options[sel.selectedIndex].text;
+ var s=new Date(base.toLocaleString('en-US',{timeZone:tz}));
+ var k=new Date(base.toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
+ var off=Math.round((s-k)/3600000*10)/10;
+ var offTxt=off===0?'한국과 시간이 같아요':(off>0?'한국보다 '+off+'시간 빨라요':'한국보다 '+Math.abs(off)+'시간 느려요');
+ out.innerHTML='<div class="base">한국 '+fmt(base,'Asia/Seoul')+' 기준</div><div class="name">'+name+'</div><div class="time">'+fmt(base,tz)+'</div><div class="off">'+offTxt+'</div>';
+}
+function setSeoulNow(){
+ var parts={};
+ new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){parts[x.type]=x.value;});
+ dt.value=parts.year+'-'+parts.month+'-'+parts.day+'T'+parts.hour+':'+parts.minute;
+}
+setSeoulNow();
+document.getElementById('tNow').addEventListener('click',function(){setSeoulNow();renderTz();});
+dt.addEventListener('input',renderTz);sel.addEventListener('change',renderTz);renderTz();
+if(location.hash==='#timezone'){show(false,false);}else if(location.hash==='#cbm'){show(true,false);}
+</script>
+</body>
+</html>
