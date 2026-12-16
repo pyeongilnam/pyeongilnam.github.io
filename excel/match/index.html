@@ -36,9 +36,19 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;bac
 .fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
 button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
 .empty{display:none;text-align:center;padding:32px 16px;color:#333}
+details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+.sheetwrap{overflow-x:auto;margin:12px 0}
+table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
+table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
+table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{font-size:16px}
 @media(max-width:640px){.controls{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+<script>var TSV={};</script>
 </head>
 <body>
 <div class="wrap">
@@ -48,14 +58,34 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 <p><span class="badge">찾기/참조</span><span class="badge">중급</span><span class="badge">모든 버전</span></p>
 <h2>함수 구문</h2>
 <pre><code id="syntax">=MATCH(lookup_value, lookup_array, [match_type])</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('syntax').textContent);this.textContent='복사됨'">수식 복사</button>
+<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
 <h2>인수 설명</h2>
 <p>lookup_value: 찾을 값, lookup_array: 한 행 또는 한 열 범위, match_type: 0이면 정확히 일치</p>
-<h2>사용 예제</h2>
-<p>예제 데이터: A열: A,B,C</p>
-<pre><code id="example">=MATCH(&quot;B&quot;,A1:A3,0)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('example').textContent);this.textContent='복사됨'">예제 수식 복사</button>
-<p>계산 결과: <strong>2</strong></p>
+<h2>예제</h2><details open>
+<summary>기본 예제 — 값이 몇 번째에 있는지 찾기</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th></tr><tr><td class="rownum">1</td><td>코드</td></tr><tr><td class="rownum">2</td><td>A</td></tr><tr><td class="rownum">3</td><td>B</td></tr><tr><td class="rownum">4</td><td>C</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="basic-formula">=MATCH(&quot;B&quot;,A2:A4,0)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>2</strong></p>
+<p>B는 범위에서 두 번째 위치에 있습니다.</p>
+<script>TSV['basic']="코드\nA\nB\nC";</script>
+</details><details>
+<summary>실무 예제 · 물류 — 품목이 재고 목록 몇 번째 행인지 찾기</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th></tr><tr><td class="rownum">1</td><td>품목</td></tr><tr><td class="rownum">2</td><td>볼트 M8</td></tr><tr><td class="rownum">3</td><td>너트 M8</td></tr><tr><td class="rownum">4</td><td>와셔 M8</td></tr><tr><td class="rownum">5</td><td>스프링와셔</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="practical-formula">=MATCH(&quot;와셔 M8&quot;,A2:A5,0)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>3</strong></p>
+<p>와셔 M8은 목록의 세 번째에 있습니다.</p>
+<script>TSV['practical']="품목\n볼트 M8\n너트 M8\n와셔 M8\n스프링와셔";</script>
+</details>
 <h2>실무 활용 사례</h2>
 <p>영업: 거래처 목록에서 특정 거래처의 위치 찾기</p>
 <h2>자주 발생하는 오류·주의사항</h2>
@@ -67,5 +97,10 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 
 </main>
 </div>
+<script>
+function copyText(text,btn){
+ navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+}
+</script>
 </body>
 </html>
