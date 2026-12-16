@@ -1,106 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IFS 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전</title>
-<meta name="description" content="엑셀 IFS 함수: 여러 조건을 순서대로 검사해 처음 참인 조건의 값을 반환합니다. 구문 =IFS(logical_test1, value_if_true1, [logical_test2, value_if_true2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
-<link rel="canonical" href="https://pyeongilnam.github.io/excel/ifs/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="IFS 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전">
-<meta property="og:description" content="엑셀 IFS 함수: 여러 조건을 순서대로 검사해 처음 참인 조건의 값을 반환합니다. 구문 =IFS(logical_test1, value_if_true1, [logical_test2, value_if_true2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
-<meta property="og:url" content="https://pyeongilnam.github.io/excel/ifs/">
-<meta name="robots" content="index,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="엑셀 IFS 함수의 기본 사용법과 실무 예제를 직접 수정하고 계산하며 학습하세요. 예제 데이터와 수식을 엑셀로 복사할 수 있습니다.">
+<title>IFS 함수 사용법 | 엑셀 함수 백과사전</title>
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#000}
-.wrap{max-width:1060px;margin:0 auto}
-.head{background:#0f2a43;border-radius:14px;padding:22px;margin-bottom:18px}
-.head h1{color:#fff;margin:0 0 6px;font-size:24px}
-.head p{color:#c8dbe2;margin:0;font-size:14px;line-height:1.6}
-.card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);line-height:1.8}
-h2{font-size:18px;margin:22px 0 8px}
-h2:first-child{margin-top:0}
-code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:14px;word-break:break-all}
-pre{background:#f1f5f9;border-radius:10px;padding:14px;overflow-x:auto}
-pre code{background:none;padding:0}
-a{color:#0f766e}
-.badge{display:inline-block;background:#ccfbf1;border:1px solid #0f766e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.fn{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;color:#000;text-decoration:none}
-.fn strong{font-size:17px}
-.fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
-button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
-.empty{display:none;text-align:center;padding:32px 16px;color:#333}
-details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
-summary{font-weight:700;cursor:pointer;font-size:16px}
-.sheetwrap{overflow-x:auto;margin:12px 0}
-table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
-table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
-table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
-table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.result{font-size:16px}
-@media(max-width:640px){.controls{grid-template-columns:1fr}}
+:root{color-scheme:light;--bg:#f3f6f7;--paper:#fff;--ink:#182b30;--muted:#60747b;--line:#dbe4e7;--teal:#087c72;--dark:#075c55;--mint:#e5f5f0;--blue:#eaf2ff;--blue-line:#93b6eb;--green:#dcf3e5;--green-line:#59a67c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #68b7fa;outline-offset:2px}a{color:var(--dark);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1060px;margin:auto;padding:28px 24px 56px}.back{font-size:13px;font-weight:650}.hero{margin:22px 0 24px}.eyebrow{color:var(--teal);font-size:13px;font-weight:750;margin:0 0 4px}.hero h1{margin:0;font-size:clamp(34px,5vw,49px);line-height:1.2;letter-spacing:-2px}.hero p{font-size:17px;margin:10px 0 0;color:var(--muted)}.panel{border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 3px 14px #103b3b06;overflow:hidden}.section{padding:22px 24px}.section h2{font-size:19px;letter-spacing:-.4px;margin:0 0 6px}.section h3{font-size:15px;margin:0 0 8px}.section p{margin:5px 0;color:var(--muted)}.syntax{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f1f5f6;border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:13px}code{font-family:Consolas,"SFMono-Regular",monospace;font-size:14px;color:#155a51;overflow-wrap:anywhere}.arg{margin:12px 0 0;display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.arg strong{color:var(--ink)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #9bbcb7;background:white;color:var(--dark);font-weight:700;padding:9px 13px;border-radius:8px;white-space:nowrap;transition:background .15s}.btn:hover{background:var(--mint)}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);padding:12px 16px}.btn.primary:hover{background:var(--dark)}.btn.ghost{border-color:var(--line);color:var(--muted)}.btn svg{width:16px;height:16px;flex:none}.learn{margin-top:20px}.learn-head{padding:22px 24px 15px}.learn-head h2{font-size:23px;letter-spacing:-.7px;margin:0}.learn-head p{margin:4px 0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;padding:0 24px 16px;overflow-x:auto;scrollbar-width:thin}.tab{white-space:nowrap;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-weight:700;font-size:13px}.tab[aria-selected="true"]{background:var(--mint);border-color:#64ac9e;color:var(--dark)}.tab:hover{color:var(--dark)}
+.example{border-top:1px solid var(--line);padding:21px 24px 24px}.example h3{margin:0;font-size:19px;letter-spacing:-.4px}.example>p{color:var(--muted);margin:5px 0 18px}.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}.sheet{border:1px solid #bccacf;border-radius:9px;overflow:hidden}.sheetbar{background:#f4f6f7;border-bottom:1px solid #cbd5d9;display:flex;align-items:center;height:39px}.cellref{font-size:12px;font-family:Consolas,monospace;font-weight:700;min-width:56px;text-align:center}.fx{font-family:Georgia,serif;font-style:italic;font-weight:bold;color:#6c8087;padding:0 9px;border-left:1px solid #cbd5d9}.formula-preview{font:bold 13px/1.2 Consolas,monospace;padding:5px 8px;border-left:1px solid #cbd5d9;overflow:auto;white-space:nowrap;flex:1;margin-right:8px}.grid-scroll{overflow-x:auto}.grid{width:100%;border-collapse:collapse;background:white;table-layout:auto;font-size:13px;min-width:235px}.grid td,.grid th{border-right:1px solid #cdd7da;border-bottom:1px solid #cdd7da;height:46px;min-width:73px;padding:0 10px;white-space:nowrap}.grid td:last-child,.grid th:last-child{border-right:0}.grid tr:last-child td,.grid tr:last-child th{border-bottom:0}.grid thead th{height:30px;background:#e9eef0;text-align:center;font-weight:650;color:#5a6b71}.grid .index{min-width:36px;width:36px;background:#e9eef0;padding:0 4px;text-align:center;color:#627178;font-weight:550;font-size:12px}.grid .corner{background:#dfe6e8}.grid .heading{font-weight:730;background:#f9fbfc}.grid .numeric{padding:0;text-align:right}.grid .referenced{background:var(--blue);box-shadow:inset 0 0 0 1px var(--blue-line)}.grid input{appearance:textfield;-moz-appearance:textfield;width:100%;min-width:68px;text-align:right;border:0;background:transparent;padding:9px;color:#183a67;font-weight:650}.grid input::-webkit-inner-spin-button,.grid input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.grid .text-edit input{text-align:left}.grid input::placeholder{color:#8492a0;font-weight:400}.grid input:focus{background:white;outline:2px solid #3d78c8;outline-offset:-2px}.grid .not-referenced input{color:#63717a}.grid .result{background:var(--green);box-shadow:inset 0 0 0 2px var(--green-line);color:#145d36;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.grid .result-label{font-weight:750}.legend{display:flex;flex-wrap:wrap;gap:13px;color:var(--muted);font-size:12px;margin:10px 0 0}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:14px;height:14px;border:1px solid var(--blue-line);background:var(--blue);border-radius:3px}.swatch.green{background:var(--green);border-color:var(--green-line)}.summary{border:1px solid var(--line);border-radius:10px;padding:16px;background:#f9fbfb}.summary h4{margin:0 0 7px;font-size:13px;color:var(--muted)}.result-big{font-size:32px;letter-spacing:-1px;color:var(--dark);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.unit{font-size:14px;font-weight:650;color:var(--muted)}.formula-box{background:white;border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin:13px 0 10px}.formula-box small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.explain{font-size:13px;margin:8px 0 0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:16px;margin-top:15px;border-top:1px solid var(--line)}.actions .primary{flex:1}.status{min-height:21px;margin:8px 0 0;color:var(--dark);font-size:13px}.details{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}.details li+li{margin-top:7px}.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.related a{padding:7px 12px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:7px;background:#fff}.related a:hover{background:var(--mint)}footer{text-align:center;color:#8a999f;font-size:12px;padding-top:26px}
+@media(max-width:720px){.wrap{padding:20px 14px 36px}.section,.example{padding:18px 15px}.learn-head{padding:18px 15px 12px}.tabs{padding:0 15px 14px}.workspace,.details{grid-template-columns:1fr}.summary{padding:14px}.syntax{align-items:flex-start;flex-direction:column}.hero p{font-size:15px}.btn{font-size:13px}.actions .primary{flex-basis:100%}.actions .ghost,.actions .secondary{flex:1}.grid td,.grid th{min-width:64px;padding:0 6px}.grid .index{min-width:30px;width:30px}.grid input{min-width:54px}.grid .result{overflow-wrap:anywhere;white-space:normal}}@media(prefers-reduced-motion:reduce){*{transition:none}}
+.condition-box{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:15px}.condition-controls{display:flex;gap:8px;flex-wrap:wrap}.condition-controls input,.condition-controls select,.grid select{min-width:0;border:1px solid #a7bbb9;border-radius:7px;background:#fff;color:var(--ink);font:inherit;padding:8px 10px;font-size:13px}.condition-controls input{flex:1;min-width:75px;width:100%}.condition-controls select{flex:0 0 auto}.condition-controls select:last-child{flex:1}.grid select{width:100%;padding:6px;min-width:72px}.grid .matched{background:#dcefe9;box-shadow:inset 0 0 0 2px #249389}.swatch.match{background:#dcefe9;border-color:#249389}.grid .condition-cell{background:#fff2d8;box-shadow:inset 0 0 0 1px #d4ad62}.btn:disabled{opacity:.45;cursor:not-allowed}.control-label{font-size:13px;color:var(--muted)}
+.condition-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.condition-item{display:grid;gap:5px;min-width:0}.condition-item+.condition-item{padding-top:8px;border-top:1px dashed var(--line)}.condition-title{display:flex;justify-content:space-between;gap:6px;color:var(--ink);font-size:12px;font-weight:750}.condition-title span:last-child{font-weight:500;color:var(--muted);white-space:nowrap}.condition-field{display:flex;gap:7px;align-items:center;min-width:0}.condition-field input,.condition-field select{min-width:0;max-width:100%}.condition-field .op{flex:0 0 67px}.condition-field input{flex:1;width:0;min-width:70px}.condition-field select.value{flex:1}.condition-chip{font-size:11px;font-weight:800;color:var(--dark);background:var(--mint);padding:2px 7px;border-radius:4px;letter-spacing:.05em}.grid tr.row-match td:first-of-type:not(.result){background:#e7f4f0;color:var(--dark);font-weight:750}
+.grid .sum-ref{background:#f0eaff;box-shadow:inset 0 0 0 1px #b4a4de}.grid .sum-ref input{color:#49377e}.swatch.sum{background:#f0eaff;border-color:#b4a4de}.grid .sum-ref.referenced{background:var(--blue);box-shadow:inset 0 0 0 1px var(--blue-line)}.grid .sum-ref.matched,.grid .referenced.matched{background:#dcefe9;box-shadow:inset 0 0 0 2px #249389}.grid .sum-ref.matched input{color:var(--dark)}.grid tr.row-match td:first-of-type:not(.result){background:#dcefe9}.condition-field .op{flex:0 0 76px}
+.swatch.condition{background:#fff2d8;border-color:#d4ad62}
+.grid .output{padding:0;min-width:94px;background:#e7f6ec;color:#1e6243}.grid .output.false{background:#fef1e1;color:#86551b}.grid .output.unknown{background:#f1f4f5;color:var(--muted)}.grid .output button{border:0;background:transparent;color:inherit;font:inherit;font-weight:750;display:block;width:100%;min-height:46px;padding:8px 9px;white-space:nowrap;text-align:center}.grid .output.selected{box-shadow:inset 0 0 0 2px #087c72;background-clip:padding-box}.grid .output button:focus-visible{outline:2px solid #087c72;outline-offset:-3px}.grid tr.row-selected .index{background:#dbefeb;color:var(--dark);font-weight:750}.swatch.false{background:#fef1e1;border-color:#d4ad62}.swatch.selected{background:#fff;border:2px solid #087c72}.result-big{font-size:29px}.result-big.false{color:#86551b}.result-big.unknown{color:var(--muted)}.condition-controls select:focus-visible{outline:3px solid #68b7fa;outline-offset:2px}.grid .condition-select{padding:0}.grid .condition-select select{width:100%;min-width:95px;border:0;background:transparent;color:#183a67;font-weight:650;padding:9px 5px}.grid .condition-select select:focus{background:white;outline:2px solid #3d78c8;outline-offset:-2px}.branch{padding:8px 10px;margin:8px 0;border-radius:7px;background:#f0f5f5;color:var(--muted);font-size:12px;line-height:1.55}.branch strong{color:var(--ink)}@media(max-width:720px){.grid .output button{min-height:42px;padding:6px}.grid .output{min-width:86px}}
+.rule-list{display:grid;gap:5px;margin:10px 0}.rule-step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:start;border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:#fff}.rule-step .rule-expr{font-family:Consolas,monospace;color:var(--ink);font-size:12px;overflow-wrap:anywhere}.rule-step .rule-result{font-size:11px;color:var(--muted)}.rule-step .rule-badge{font-size:10px;font-weight:800;color:#61757a;background:#f0f3f4;padding:2px 5px;border-radius:4px;white-space:nowrap}.rule-step.winner{background:#e5f5f0;border-color:#64ac9e}.rule-step.winner .rule-badge{background:#087c72;color:white}.rule-step.later .rule-expr,.rule-step.later .rule-result{color:#839296}.rule-step.later .rule-badge{background:#f1f3f4;color:#839296}.rule-step .rule-badge.pass{color:#087c72;background:#e5f5f0}.rule-step.winner .rule-badge.pass{background:#087c72;color:#fff}.condition-item select{width:100%;min-width:0}.grid .output.false{color:#8e541e;background:#fff0df}
 </style>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
-<script>var TSV={};</script>
-</head>
+<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" /><link rel="canonical" href="https://pyeongilnam.github.io/excel/ifs/"><meta name="robots" content="index,follow"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script></head>
 <body>
-<div class="wrap">
-<div style="margin-bottom:12px"><a href="../" style="font-weight:700;text-decoration:none">← 엑셀 함수 백과사전</a></div>
-<header class="head"><h1>IFS 함수</h1><p>여러 조건을 순서대로 검사해 처음 참인 조건의 값을 반환합니다.</p></header>
-<main class="card">
-<p><span class="badge">논리</span><span class="badge">중급</span><span class="badge">Excel 2019 / Microsoft 365 이상</span></p>
-<h2>함수 구문</h2>
-<pre><code id="syntax">=IFS(logical_test1, value_if_true1, [logical_test2, value_if_true2], ...)</code></pre>
-<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
-<h2>인수 설명</h2>
-<p>logical_test1: 첫 조건, value_if_true1: 첫 조건이 참일 때 값, 이후 쌍으로 추가</p>
-<h2>예제</h2><details open>
-<summary>기본 예제 — 점수 구간별 등급</summary>
-<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>이름</td><td>점수</td></tr><tr><td class="rownum">2</td><td>이서연</td><td>85</td></tr></table></div>
-<p>사용 수식</p>
-<pre><code id="basic-formula">=IFS(B2&gt;=90,&quot;A&quot;,B2&gt;=80,&quot;B&quot;,TRUE,&quot;C&quot;)</code></pre>
-<div class="btnrow">
-<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
-<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+<main class="wrap">
+<a class="back" href="https://pyeongilnam.github.io/excel/">← 엑셀 함수 백과사전</a>
+<header class="hero"><p class="eyebrow">논리 함수</p><h1>IFS 함수</h1><p>여러 조건 중 처음으로 참(TRUE)이 되는 조건에 해당하는 결과를 반환합니다.</p></header>
+<section class="panel section" aria-labelledby="syntax-title">
+<h2 id="syntax-title">함수 구문</h2>
+<div class="syntax"><code id="syntax-code">=IFS(logical_test1, value_if_true1, [logical_test2, value_if_true2], ...)</code><button class="btn" id="copy-syntax">구문 복사</button></div>
+<div class="arg"><span><strong>logical_test1, value_if_true1</strong> · 첫 번째 조건과 참일 때 반환값 (필수)</span><span><strong>logical_test2, value_if_true2</strong> · 다음 조건과 참일 때 반환값 (선택)</span><span><strong>TRUE, 기본값</strong> · 앞선 조건이 모두 거짓일 때 반환값 (선택)</span></div>
+</section>
+<section class="panel learn" aria-labelledby="learn-title">
+<div class="learn-head"><h2 id="learn-title">직접 실습하기</h2><p>데이터와 조건을 변경하고 결과 셀을 선택해 어느 조건에서 결과가 결정되는지 확인하세요.</p></div>
+<div class="tabs" role="tablist" aria-label="IFS 실습 예제" id="tabs"></div>
+<div class="example" id="example-panel" role="tabpanel" tabindex="0">
+<h3 id="example-title"></h3><p id="example-desc"></p>
+<div class="workspace">
+<div>
+<div class="sheet"><div class="sheetbar"><span class="cellref" id="cellref"></span><span class="fx" aria-hidden="true">fx</span><span class="formula-preview" id="formula-preview"></span></div><div class="grid-scroll"><table class="grid" id="worksheet" aria-label="편집 가능한 엑셀 예제 데이터"></table></div></div>
+<div class="legend"><span><i class="swatch"></i>편집 가능한 입력 셀</span><span><i class="swatch green"></i>조건 일치</span><span><i class="swatch false"></i>일치 조건 없음</span><span><i class="swatch selected"></i>선택된 결과 셀</span></div>
 </div>
-<p class="result">계산 결과: <strong>B</strong></p>
-<p>85점은 90 미만, 80 이상이므로 B등급입니다.</p>
-<script>TSV['basic']="이름\t점수\n이서연\t85";</script>
-</details><details>
-<summary>실무 예제 · 인사 — 근무평가 등급 산정</summary>
-<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>이름</td><td>평가점수</td></tr><tr><td class="rownum">2</td><td>박준호</td><td>93</td></tr><tr><td class="rownum">3</td><td>최지우</td><td>78</td></tr></table></div>
-<p>사용 수식</p>
-<pre><code id="practical-formula">=IFS(B2&gt;=90,&quot;우수&quot;,B2&gt;=80,&quot;양호&quot;,B2&gt;=70,&quot;보통&quot;,TRUE,&quot;개선 필요&quot;)</code></pre>
-<div class="btnrow">
-<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
-<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+<aside class="summary">
+<div class="condition-box"><h4>조건 설정</h4><div id="condition-controls" class="condition-controls"></div><p class="explain" id="condition-hint"></p></div>
+<h4>선택한 셀의 결과</h4><div class="result-big" aria-live="polite"><span id="big-result"></span> <span class="unit" id="unit"></span></div>
+<div class="branch" id="calculation-detail" aria-live="polite"></div><div class="rule-list" id="rule-list" aria-label="조건별 판단 과정"></div>
+<div class="formula-box"><small><span id="target-cell"></span> 셀에 입력할 수식</small><code id="current-formula"></code></div>
+<button class="btn" id="copy-formula" style="width:100%">수식 복사</button>
+<p class="explain" id="example-explain"></p>
+</aside>
 </div>
-<p class="result">계산 결과: <strong>우수</strong></p>
-<p>93점은 90 이상이므로 &#x27;우수&#x27; 등급입니다.</p>
-<script>TSV['practical']="이름\t평가점수\n박준호\t93\n최지우\t78";</script>
-</details>
-<h2>실무 활용 사례</h2>
-<p>인사: 점수 구간별 등급 부여</p>
-<h2>자주 발생하는 오류·주의사항</h2>
-<p>어떤 조건도 참이 아니면 #N/A가 반환됩니다. 마지막에 TRUE 조건을 두면 기본값을 만들 수 있습니다.</p>
-<h2>지원 엑셀 버전</h2>
-<p>Excel 2019 / Microsoft 365 이상</p>
-<h2>관련 함수</h2>
-<p><a href="../if/">IF</a> · <a href="../iferror/">IFERROR</a></p>
-
+<div class="actions"><button class="btn primary" id="copy-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>예제와 수식 함께 복사</button><button class="btn secondary" id="copy-data">데이터만 복사</button><button class="btn ghost" id="reset">초기화</button></div>
+<p class="explain">예제와 수식을 함께 복사한 후 엑셀 A1에 붙여넣으면 모든 행의 IFS 수식이 입력됩니다. 수식만 복사하면 선택한 결과 셀의 수식이 복사됩니다. 숫자 비교 예제에서는 빈 입력 셀을 0으로 취급합니다. 이 실습은 제시된 조건만 계산하며 Excel 전체 기능을 재현하지 않습니다.</p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div></section>
+<div class="details">
+<section class="panel section"><h2>자주 발생하는 오류</h2><ul><li>IFS는 첫 번째로 참인 조건의 결과만 반환합니다. 조건이 겹치면 더 구체적인 조건을 앞에 배치하세요.</li><li>각 조건과 반환값을 한 쌍으로 입력해야 합니다.</li><li>모든 조건이 거짓이면 #N/A가 발생합니다. 마지막에 TRUE와 기본 반환값을 추가하면 처리할 수 있습니다.</li><li>텍스트 조건과 반환값은 큰따옴표를 사용하고, 숫자 및 셀 참조에는 사용하지 않습니다.</li></ul><p style="font-size:12px">IFS는 Microsoft 365 및 Excel 2019 이후 지원되는 버전에서 사용할 수 있습니다.</p></section>
+<section class="panel section"><h2>관련 함수</h2><ul><li>하나의 조건을 참·거짓으로 판단: IF</li><li>여러 조건을 모두 만족하는지 확인: AND</li><li>한 값과 여러 후보를 비교: SWITCH</li></ul><div class="related"><a href="https://pyeongilnam.github.io/excel/if/">IF</a><a href="https://support.microsoft.com/ko-kr/excel/functions/and-function">AND</a><a href="https://support.microsoft.com/ko-kr/excel/functions/switch-function">SWITCH</a></div><p style="font-size:12px;margin-top:12px"><a href="https://support.microsoft.com/ko-kr/excel/functions/ifs-function">Microsoft 공식 IFS 함수 설명</a></p></section>
+</div>
+<footer>엑셀 함수 백과사전</footer>
 </main>
-</div>
 <script>
-function copyText(text,btn){
- navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+"use strict";
+const examples=[
+ {tab:"기본 · 평가 등급",title:"공급업체 평가점수에 따른 등급 구분",desc:"90점 이상은 A, 80점 이상은 B, 70점 이상은 C, 그 외는 D입니다. 조건 순서를 바꾸면 첫 번째 참인 조건이 달라지는지 확인할 수 있습니다.",headers:["업체","평가 점수","평가 등급"],rows:[["공급사 A",95],["공급사 B",90],["공급사 C",85],["공급사 D",77],["공급사 E",70],["공급사 F",68]],fields:[{col:1,type:"number"}],controls:[{key:"order",label:"조건 순서",type:"select",value:"high",choices:[["high","높은 점수부터 (권장)"],["low","낮은 기준부터 (비교 실습)"]]}],hint:"점수 기준이 겹치므로 90 → 80 → 70 순으로 검사해야 합니다.",explain:"95점은 90점, 80점, 70점 이상 조건을 모두 만족합니다. IFS는 그중 가장 먼저 참인 조건 하나의 결과만 선택합니다."},
+ {tab:"실무 · 결재 단계",title:"발주금액별 결재 단계 판단",desc:"발주금액을 기준으로 임원 승인, 팀장 승인, 일반 발주를 나누어 표시합니다.",headers:["발주번호","발주금액 (원)","결재 단계"],rows:[["PO-001",350000],["PO-002",1000000],["PO-003",2300000],["PO-004",10000000],["PO-005",15000000],["PO-006",850000]],fields:[{col:1,type:"number"}],controls:[{key:"high",label:"임원 승인 기준 (원)",type:"number",value:"10000000",min:0},{key:"low",label:"팀장 승인 기준 (원)",type:"number",value:"1000000",min:0}],hint:"두 기준은 임원 승인 기준 > 팀장 승인 기준이어야 합니다.",explain:"금액과 결재 단계는 예시이며 실제 회사 규정과 무관합니다. 더 높은 금액 기준을 먼저 검사해야 합니다."},
+ {tab:"실무 · 납기 긴급도",title:"납기 지연일을 기준으로 긴급도 판단",desc:"설정한 지연 기준을 초과하면 긴급, 0일 초과이면 지연, 나머지는 정상으로 표시합니다.",headers:["발주번호","지연일 (일)","납기 상태"],rows:[["PO-101",-2],["PO-102",0],["PO-103",3],["PO-104",7],["PO-105",8],["PO-106",15]],fields:[{col:1,type:"number"}],controls:[{key:"limit",label:"일반 지연 상한 (일)",type:"number",value:"7",min:0}],hint:"긴급 기준보다 큰 값만 긴급입니다. 경계값을 수정해 보세요.",explain:"예시 지연일이 7이면 지연, 8이면 긴급입니다. 0 및 음수는 정상입니다. 실제 날짜에서 지연일을 계산하는 예제는 아닙니다."},
+ {tab:"응용 · 기본값과 오류",title:"입고 상태별 후속 업무와 #N/A 처리",desc:"입고 상태와 후속 업무를 대응시킵니다. 마지막 TRUE 기본값을 빼면 일치하는 조건이 없는 행에서 #N/A가 표시됩니다.",headers:["발주번호","입고 상태","후속 업무"],rows:[["PO-201","입고완료"],["PO-202","부분입고"],["PO-203","미입고"],["PO-204","확인중"],["PO-205",""],["PO-206","입고완료"]],fields:[{col:1,type:"select",choices:["입고완료","부분입고","미입고","확인중",""]}],controls:[{key:"fallback",label:"마지막 기본 조건",type:"select",value:"on",choices:[["on",'TRUE, "상태 확인" 포함'],["off","기본 조건 제거"]]}],hint:"기본 조건을 제거하고 확인중 또는 빈 셀의 결과를 비교해 보세요.",explain:"마지막 TRUE는 앞 조건이 모두 거짓일 때 선택되는 기본 조건입니다. 기본 조건 없이 모든 조건이 거짓이면 Excel도 #N/A를 반환합니다."}
+];
+const $=id=>document.getElementById(id),alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let active=0;const selected=examples.map(()=>0);
+const cloneRows=ex=>ex.rows.map(row=>row.map(String));
+const defaultSettings=ex=>Object.fromEntries(ex.controls.map(c=>[c.key,c.value]));
+const states=examples.map(cloneRows),settings=examples.map(defaultSettings);
+function append(parent,tag,value,cls){const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;parent.append(el);return el;}
+function setStatus(msg){$("status").textContent=msg}
+function quoteExcel(value){return '"'+String(value).replace(/"/g,'""')+'"';}
+function isNumeric(v){const t=String(v).trim();return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t)&&Number.isFinite(Number(t));}
+function validSetting(){
+ const state=settings[active],ex=examples[active];
+ if(!ex.controls.every(c=>c.type!=="number"||(isNumeric(state[c.key])&&Number(state[c.key])>=c.min)))return false;
+ return active!==1||Number(state.high)>Number(state.low);
 }
+function num(v){return v===""?0:Number(v)}
+function cellName(row){return alphabet[examples[active].headers.length-1]+(row+2)}
+function ruleSet(row){
+ const val=states[active][row][1],a=num(val),ref="B"+(row+2),s=settings[active];
+ const gte=(n,result)=>({expr:ref+">="+Number(n),result,pass:a>=Number(n)});
+ const gt=(n,result)=>({expr:ref+">"+Number(n),result,pass:a>Number(n)});
+ const text=(word,result)=>({expr:ref+"="+quoteExcel(word),result,pass:String(val).toLowerCase()===word.toLowerCase()});
+ const fallback=result=>({expr:"TRUE",result,pass:true});
+ if(active===0){let r=[gte(90,"A"),gte(80,"B"),gte(70,"C")];if(s.order==="low")r.reverse();return [...r,fallback("D")];}
+ if(active===1)return [gte(s.high,"임원 승인"),gte(s.low,"팀장 승인"),fallback("일반 발주")];
+ if(active===2)return [gt(s.limit,"긴급"),gt(0,"지연"),fallback("정상")];
+ const r=[text("입고완료","종결"),text("부분입고","잔량 확인"),text("미입고","납기 확인")];
+ if(s.fallback==="on")r.push(fallback("상태 확인"));return r;
+}
+function formula(row){if(!validSetting())return "";return "=IFS("+ruleSet(row).flatMap(r=>[r.expr,quoteExcel(r.result)]).join(",")+")";}
+function evaluate(row){
+ if(!validSetting())return {result:"조건 확인",valid:false,winner:-1,rules:[],detail:"유효한 기준값과 기준의 순서를 확인해 주세요."};
+ const vals=states[active][row];
+ if(examples[active].fields.some(f=>f.type==="number"&&vals[f.col]!==""&&!isNumeric(vals[f.col])))return {result:"값 확인",valid:false,winner:-1,rules:[],detail:"유효한 숫자를 입력해 주세요."};
+ const rules=ruleSet(row),winner=rules.findIndex(r=>r.pass),val=vals[1]||"빈 셀";
+ return {result:winner<0?"#N/A":rules[winner].result,valid:true,winner,rules,detail:"B"+(row+2)+" = "+val+" · "+(winner<0?"모든 조건이 FALSE":(winner+1)+"번째 조건에서 결과가 결정됨")};
+}
+function paintRules(e){
+ const list=$("rule-list");list.replaceChildren();
+ e.rules.forEach((r,i)=>{
+  const winner=i===e.winner,later=e.winner>=0&&i>e.winner;
+  const item=append(list,"div",undefined,"rule-step"+(winner?" winner":later?" later":""));
+  append(item,"span",(i+1)+". "+r.expr,"rule-expr");
+  append(item,"span",winner?"첫 TRUE":later?"선택 안 함":r.pass?"TRUE":"FALSE","rule-badge"+(r.pass&&!later?" pass":""));
+  append(item,"span","반환: "+r.result,"rule-result");
+ });
+}
+function calc(){
+ const pick=selected[active],good=validSetting();let allValid=good;
+ states[active].forEach((row,r)=>{
+  const e=evaluate(r),cell=$("output-"+r),btn=$("result-"+r),tr=$("data-row-"+r);
+  if(!e.valid)allValid=false;
+  cell.className="output"+(!e.valid?" unknown":e.winner<0?" false":"")+(r===pick?" selected":"");
+  tr.classList.toggle("row-selected",r===pick);
+  btn.textContent=e.result;btn.setAttribute("aria-pressed",String(r===pick));btn.setAttribute("aria-label",cellName(r)+" 결과 "+e.result+" — 수식 보기");btn.title=formula(r)||"조건을 확인하세요.";
+ });
+ const e=evaluate(pick),f=formula(pick);
+ $("cellref").textContent=cellName(pick);$("target-cell").textContent=cellName(pick);$("big-result").textContent=e.result;
+ $("big-result").parentElement.className="result-big"+(!e.valid?" unknown":e.winner<0?" false":"");
+ $("unit").textContent=!e.valid?"":e.winner<0?"조건 없음":(e.winner+1)+"번째 조건";
+ $("calculation-detail").textContent=e.detail;paintRules(e);
+ $("formula-preview").textContent=f||"조건을 확인하세요.";$("current-formula").textContent=f||"조건을 확인하세요.";
+ $("copy-formula").disabled=!good;$("copy-all").disabled=!allValid;return allValid;
+}
+function selectRow(row){selected[active]=row;calc();setStatus("")}
+function buildControls(){
+ const ex=examples[active],box=$("condition-controls");box.replaceChildren();
+ for(const c of ex.controls){
+  const item=append(box,"div",undefined,"condition-item"),title=append(item,"div",undefined,"condition-title");append(title,"span",c.label);
+  let input;
+  if(c.type==="select"){
+   input=append(item,"select");for(const [value,label] of c.choices){const opt=append(input,"option",label);opt.value=value;}
+  }else{input=append(item,"input");input.type="number";input.min=c.min;input.step="any";}
+  input.id="setting-"+c.key;input.value=settings[active][c.key];input.setAttribute("aria-label",c.label);
+  input.addEventListener(c.type==="select"?"change":"input",()=>{settings[active][c.key]=input.value;calc();setStatus("")});
+ }
+ $("condition-hint").textContent=ex.hint;
+}
+function makeSelect(el,items,selectedValue){const select=append(el,"select");for(const value of items){const opt=append(select,"option",value||"(빈 셀)");opt.value=value;}select.value=selectedValue;return select;}
+function render(){
+ const ex=examples[active],rows=states[active];setStatus("");$("example-title").textContent=ex.title;$("example-desc").textContent=ex.desc;$("example-explain").textContent=ex.explain;
+ const tabs=$("tabs");tabs.replaceChildren();examples.forEach((e,i)=>{const b=append(tabs,"button",e.tab,"tab");b.type="button";b.id="tab-"+i;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(i===active));b.setAttribute("aria-controls","example-panel");b.tabIndex=i===active?0:-1;b.addEventListener("click",()=>{active=i;render();$("tab-"+i).focus()});b.addEventListener("keydown",event=>{let next;if(event.key==="ArrowRight")next=(i+1)%examples.length;else if(event.key==="ArrowLeft")next=(i+examples.length-1)%examples.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=examples.length-1;else return;event.preventDefault();active=next;render();$("tab-"+next).focus()});});
+ $("example-panel").setAttribute("aria-labelledby","tab-"+active);
+ const table=$("worksheet");table.replaceChildren();const thead=append(table,"thead"),cols=append(thead,"tr");append(cols,"th","","index corner");ex.headers.forEach((_,i)=>{const th=append(cols,"th",alphabet[i]);th.scope="col"});
+ const body=append(table,"tbody"),head=append(body,"tr");append(head,"th","1","index").scope="row";ex.headers.forEach(h=>append(head,"td",h,"heading"));
+ rows.forEach((row,r)=>{const tr=append(body,"tr");tr.id="data-row-"+r;append(tr,"th",String(r+2),"index").scope="row";row.forEach((value,c)=>{
+  const td=append(tr,"td"),ref=alphabet[c]+(r+2),field=ex.fields.find(f=>f.col===c);
+  if(!field){td.textContent=value;return;}
+  td.className="numeric referenced"+(field.type==="select"?" condition-select":"");
+  const input=field.type==="select"?makeSelect(td,field.choices,value):append(td,"input");
+  if(field.type!=="select"){input.type="number";input.step="any";input.value=value;input.placeholder="빈 셀";input.autocomplete="off";}
+  input.id="cell-"+ref;input.setAttribute("aria-label",ref+" "+ex.headers[c]);input.addEventListener("focus",()=>selectRow(r));
+  input.addEventListener(field.type==="select"?"change":"input",()=>{states[active][r][c]=input.value;selectRow(r)});
+ });
+ const out=append(tr,"td","","output");out.id="output-"+r;const b=append(out,"button","");b.type="button";b.id="result-"+r;b.addEventListener("click",()=>selectRow(r));});
+ buildControls();calc();
+}
+function safeValue(value){const v=String(value).replace(/[\t\r\n]/g," ");if(isNumeric(v)||v==="")return v;if(/^\s*[=+\-@]/.test(v))return "'"+v;return v;}
+function toTSV(includeFormulas){const ex=examples[active];return [ex.headers,...states[active].map((row,r)=>[...row.map(safeValue),includeFormulas?formula(r):""])].map(row=>row.join("\t")).join("\n");}
+async function copy(text,msg){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);setStatus(msg);return}}catch(_){}const area=document.createElement("textarea");area.value=text;area.setAttribute("readonly","");area.style.position="fixed";area.style.left="-9999px";document.body.append(area);const prior=document.activeElement;area.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}area.remove();if(prior&&prior.focus)prior.focus();setStatus(ok?msg:"복사할 수 없습니다. 브라우저의 클립보드 권한을 확인하세요.")}
+$("copy-formula").addEventListener("click",()=>{if(validSetting())return copy(formula(selected[active]),"선택한 셀의 수식을 복사했습니다.");});
+$("copy-syntax").addEventListener("click",()=>copy($("syntax-code").textContent,"함수 구문을 복사했습니다."));
+$("copy-all").addEventListener("click",()=>{if(calc())return copy(toTSV(true),"모든 예제와 수식을 복사했습니다. 엑셀 A1 셀에 붙여넣으세요.");else setStatus("조건 및 입력값을 확인해 주세요.")});
+$("copy-data").addEventListener("click",()=>copy(toTSV(false),"데이터를 복사했습니다. 엑셀 A1 셀에 붙여넣으세요."));
+$("reset").addEventListener("click",()=>{states[active]=cloneRows(examples[active]);settings[active]=defaultSettings(examples[active]);selected[active]=0;render();setStatus("예제 데이터와 조건을 초기화했습니다.");$("reset").focus()});
+render();
 </script>
 </body>
 </html>
