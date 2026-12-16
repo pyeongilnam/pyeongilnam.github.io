@@ -36,9 +36,19 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;bac
 .fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
 button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
 .empty{display:none;text-align:center;padding:32px 16px;color:#333}
+details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+.sheetwrap{overflow-x:auto;margin:12px 0}
+table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
+table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
+table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{font-size:16px}
 @media(max-width:640px){.controls{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+<script>var TSV={};</script>
 </head>
 <body>
 <div class="wrap">
@@ -48,14 +58,34 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 <p><span class="badge">논리</span><span class="badge">초급</span><span class="badge">모든 버전</span></p>
 <h2>함수 구문</h2>
 <pre><code id="syntax">=NOT(logical)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('syntax').textContent);this.textContent='복사됨'">수식 복사</button>
+<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
 <h2>인수 설명</h2>
 <p>logical: TRUE 또는 FALSE로 평가되는 값·조건</p>
-<h2>사용 예제</h2>
-<p>예제 데이터: A1=&quot;진행중&quot;</p>
-<pre><code id="example">=NOT(A1=&quot;완료&quot;)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('example').textContent);this.textContent='복사됨'">예제 수식 복사</button>
-<p>계산 결과: <strong>TRUE</strong></p>
+<h2>예제</h2><details open>
+<summary>기본 예제 — 조건 결과 뒤집기</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th></tr><tr><td class="rownum">1</td><td>상태</td></tr><tr><td class="rownum">2</td><td>진행중</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="basic-formula">=NOT(A2=&quot;완료&quot;)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>TRUE</strong></p>
+<p>상태가 &#x27;완료&#x27;가 아니므로 NOT 결과는 TRUE입니다.</p>
+<script>TSV['basic']="상태\n진행중";</script>
+</details><details>
+<summary>실무 예제 · 일반사무 — 미완료 업무만 골라내기</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>업무</td><td>상태</td></tr><tr><td class="rownum">2</td><td>보고서 작성</td><td>완료</td></tr><tr><td class="rownum">3</td><td>견적 발송</td><td>진행중</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="practical-formula">=NOT(B3=&quot;완료&quot;)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>TRUE</strong></p>
+<p>견적 발송은 완료가 아니므로 미완료로 판정됩니다.</p>
+<script>TSV['practical']="업무\t상태\n보고서 작성\t완료\n견적 발송\t진행중";</script>
+</details>
 <h2>실무 활용 사례</h2>
 <p>물류: 완료 상태가 아닌 건만 표시</p>
 <h2>자주 발생하는 오류·주의사항</h2>
@@ -67,5 +97,10 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 
 </main>
 </div>
+<script>
+function copyText(text,btn){
+ navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+}
+</script>
 </body>
 </html>
