@@ -1,106 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SUM 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전</title>
-<meta name="description" content="엑셀 SUM 함수: 숫자들의 합계를 구합니다. 구문 =SUM(number1, [number2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
-<link rel="canonical" href="https://pyeongilnam.github.io/excel/sum/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SUM 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전">
-<meta property="og:description" content="엑셀 SUM 함수: 숫자들의 합계를 구합니다. 구문 =SUM(number1, [number2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
-<meta property="og:url" content="https://pyeongilnam.github.io/excel/sum/">
-<meta name="robots" content="index,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="엑셀 SUM 함수의 기본 사용법과 실무 예제를 직접 수정하고 계산하며 학습하세요. 예제 데이터와 수식을 엑셀로 복사할 수 있습니다.">
+<title>SUM 함수 사용법 | 엑셀 함수 백과사전</title>
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#000}
-.wrap{max-width:1060px;margin:0 auto}
-.head{background:#0f2a43;border-radius:14px;padding:22px;margin-bottom:18px}
-.head h1{color:#fff;margin:0 0 6px;font-size:24px}
-.head p{color:#c8dbe2;margin:0;font-size:14px;line-height:1.6}
-.card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);line-height:1.8}
-h2{font-size:18px;margin:22px 0 8px}
-h2:first-child{margin-top:0}
-code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:14px;word-break:break-all}
-pre{background:#f1f5f9;border-radius:10px;padding:14px;overflow-x:auto}
-pre code{background:none;padding:0}
-a{color:#0f766e}
-.badge{display:inline-block;background:#ccfbf1;border:1px solid #0f766e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.fn{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;color:#000;text-decoration:none}
-.fn strong{font-size:17px}
-.fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
-button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
-.empty{display:none;text-align:center;padding:32px 16px;color:#333}
-details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
-summary{font-weight:700;cursor:pointer;font-size:16px}
-.sheetwrap{overflow-x:auto;margin:12px 0}
-table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
-table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
-table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
-table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.result{font-size:16px}
-@media(max-width:640px){.controls{grid-template-columns:1fr}}
+:root{color-scheme:light;--bg:#f3f6f7;--paper:#fff;--ink:#182b30;--muted:#60747b;--line:#dbe4e7;--teal:#087c72;--dark:#075c55;--mint:#e5f5f0;--blue:#eaf2ff;--blue-line:#93b6eb;--green:#dcf3e5;--green-line:#59a67c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #68b7fa;outline-offset:2px}a{color:var(--dark);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1060px;margin:auto;padding:28px 24px 56px}.back{font-size:13px;font-weight:650}.hero{margin:22px 0 24px}.eyebrow{color:var(--teal);font-size:13px;font-weight:750;margin:0 0 4px}.hero h1{margin:0;font-size:clamp(34px,5vw,49px);line-height:1.2;letter-spacing:-2px}.hero p{font-size:17px;margin:10px 0 0;color:var(--muted)}.panel{border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 3px 14px #103b3b06;overflow:hidden}.section{padding:22px 24px}.section h2{font-size:19px;letter-spacing:-.4px;margin:0 0 6px}.section h3{font-size:15px;margin:0 0 8px}.section p{margin:5px 0;color:var(--muted)}.syntax{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f1f5f6;border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:13px}code{font-family:Consolas,"SFMono-Regular",monospace;font-size:14px;color:#155a51;overflow-wrap:anywhere}.arg{margin:12px 0 0;display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.arg strong{color:var(--ink)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #9bbcb7;background:white;color:var(--dark);font-weight:700;padding:9px 13px;border-radius:8px;white-space:nowrap;transition:background .15s}.btn:hover{background:var(--mint)}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);padding:12px 16px}.btn.primary:hover{background:var(--dark)}.btn.ghost{border-color:var(--line);color:var(--muted)}.btn svg{width:16px;height:16px;flex:none}.learn{margin-top:20px}.learn-head{padding:22px 24px 15px}.learn-head h2{font-size:23px;letter-spacing:-.7px;margin:0}.learn-head p{margin:4px 0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;padding:0 24px 16px;overflow-x:auto;scrollbar-width:thin}.tab{white-space:nowrap;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-weight:700;font-size:13px}.tab[aria-selected="true"]{background:var(--mint);border-color:#64ac9e;color:var(--dark)}.tab:hover{color:var(--dark)}
+.example{border-top:1px solid var(--line);padding:21px 24px 24px}.example h3{margin:0;font-size:19px;letter-spacing:-.4px}.example>p{color:var(--muted);margin:5px 0 18px}.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}.sheet{border:1px solid #bccacf;border-radius:9px;overflow:hidden}.sheetbar{background:#f4f6f7;border-bottom:1px solid #cbd5d9;display:flex;align-items:center;height:39px}.cellref{font-size:12px;font-family:Consolas,monospace;font-weight:700;min-width:56px;text-align:center}.fx{font-family:Georgia,serif;font-style:italic;font-weight:bold;color:#6c8087;padding:0 9px;border-left:1px solid #cbd5d9}.formula-preview{font:bold 13px/1.2 Consolas,monospace;padding:5px 8px;border-left:1px solid #cbd5d9;overflow:auto;white-space:nowrap;flex:1;margin-right:8px}.grid-scroll{overflow-x:auto}.grid{width:100%;border-collapse:collapse;background:white;table-layout:auto;font-size:13px;min-width:235px}.grid td,.grid th{border-right:1px solid #cdd7da;border-bottom:1px solid #cdd7da;height:46px;min-width:73px;padding:0 10px;white-space:nowrap}.grid td:last-child,.grid th:last-child{border-right:0}.grid tr:last-child td,.grid tr:last-child th{border-bottom:0}.grid thead th{height:30px;background:#e9eef0;text-align:center;font-weight:650;color:#5a6b71}.grid .index{min-width:36px;width:36px;background:#e9eef0;padding:0 4px;text-align:center;color:#627178;font-weight:550;font-size:12px}.grid .corner{background:#dfe6e8}.grid .heading{font-weight:730;background:#f9fbfc}.grid .numeric{padding:0;text-align:right}.grid .referenced{background:var(--blue);box-shadow:inset 0 0 0 1px var(--blue-line)}.grid input{appearance:textfield;-moz-appearance:textfield;width:100%;min-width:68px;text-align:right;border:0;background:transparent;padding:9px;color:#183a67;font-weight:650}.grid input::-webkit-inner-spin-button,.grid input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.grid input:focus{background:white;outline:2px solid #3d78c8;outline-offset:-2px}.grid .not-referenced input{color:#63717a}.grid .result{background:var(--green);box-shadow:inset 0 0 0 2px var(--green-line);color:#145d36;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.grid .result-label{font-weight:750}.legend{display:flex;flex-wrap:wrap;gap:13px;color:var(--muted);font-size:12px;margin:10px 0 0}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:14px;height:14px;border:1px solid var(--blue-line);background:var(--blue);border-radius:3px}.swatch.green{background:var(--green);border-color:var(--green-line)}.summary{border:1px solid var(--line);border-radius:10px;padding:16px;background:#f9fbfb}.summary h4{margin:0 0 7px;font-size:13px;color:var(--muted)}.result-big{font-size:32px;letter-spacing:-1px;color:var(--dark);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.unit{font-size:14px;font-weight:650;color:var(--muted)}.formula-box{background:white;border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin:13px 0 10px}.formula-box small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.explain{font-size:13px;margin:8px 0 0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:16px;margin-top:15px;border-top:1px solid var(--line)}.actions .primary{flex:1}.status{min-height:21px;margin:8px 0 0;color:var(--dark);font-size:13px}.details{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}.details li+li{margin-top:7px}.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.related a{padding:7px 12px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:7px;background:#fff}.related a:hover{background:var(--mint)}footer{text-align:center;color:#8a999f;font-size:12px;padding-top:26px}
+@media(max-width:720px){.wrap{padding:20px 14px 36px}.section,.example{padding:18px 15px}.learn-head{padding:18px 15px 12px}.tabs{padding:0 15px 14px}.workspace,.details{grid-template-columns:1fr}.summary{padding:14px}.syntax{align-items:flex-start;flex-direction:column}.hero p{font-size:15px}.btn{font-size:13px}.actions .primary{flex-basis:100%}.actions .ghost,.actions .secondary{flex:1}.grid td,.grid th{min-width:64px;padding:0 6px}.grid .index{min-width:30px;width:30px}.grid input{min-width:54px}.grid .result{overflow-wrap:anywhere;white-space:normal}}@media(prefers-reduced-motion:reduce){*{transition:none}}
 </style>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
-<script>var TSV={};</script>
-</head>
+<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" /><link rel="canonical" href="https://pyeongilnam.github.io/excel/sum/"><meta name="robots" content="index,follow"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script></head>
 <body>
-<div class="wrap">
-<div style="margin-bottom:12px"><a href="../" style="font-weight:700;text-decoration:none">← 엑셀 함수 백과사전</a></div>
-<header class="head"><h1>SUM 함수</h1><p>숫자들의 합계를 구합니다.</p></header>
-<main class="card">
-<p><span class="badge">수학/통계</span><span class="badge">초급</span><span class="badge">모든 버전</span></p>
-<h2>함수 구문</h2>
-<pre><code id="syntax">=SUM(number1, [number2], ...)</code></pre>
-<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
-<h2>인수 설명</h2>
-<p>number1: 합산할 첫 숫자·셀·범위, number2 이후: 추가로 합산할 값</p>
-<h2>예제</h2><details open>
-<summary>기본 예제 — 숫자 세 개의 합계</summary>
-<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th></tr><tr><td class="rownum">1</td><td>값</td></tr><tr><td class="rownum">2</td><td>10</td></tr><tr><td class="rownum">3</td><td>20</td></tr><tr><td class="rownum">4</td><td>30</td></tr></table></div>
-<p>사용 수식</p>
-<pre><code id="basic-formula">=SUM(A2:A4)</code></pre>
-<div class="btnrow">
-<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
-<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+<main class="wrap">
+<a class="back" href="https://pyeongilnam.github.io/excel/">← 엑셀 함수 백과사전</a>
+<header class="hero"><p class="eyebrow">수학 · 통계 함수</p><h1>SUM 함수</h1><p>지정한 숫자 또는 셀 범위의 합계를 구합니다.</p></header>
+<section class="panel section" aria-labelledby="syntax-title">
+<h2 id="syntax-title">함수 구문</h2>
+<div class="syntax"><code id="syntax-code">=SUM(number1, [number2], ...)</code><button class="btn" id="copy-syntax">구문 복사</button></div>
+<div class="arg"><span><strong>number1</strong> · 합산할 첫 숫자 또는 범위</span><span><strong>number2</strong> · 추가로 합산할 숫자 또는 범위 (선택)</span></div>
+</section>
+<section class="panel learn" aria-labelledby="learn-title">
+<div class="learn-head"><h2 id="learn-title">직접 실습하기</h2><p>숫자 셀을 수정하면 합계가 자동으로 바뀝니다.</p></div>
+<div class="tabs" role="tablist" aria-label="SUM 실습 예제" id="tabs"></div>
+<div class="example" id="example-panel" role="tabpanel" tabindex="0">
+<h3 id="example-title"></h3><p id="example-desc"></p>
+<div class="workspace">
+<div>
+<div class="sheet"><div class="sheetbar"><span class="cellref" id="cellref"></span><span class="fx" aria-hidden="true">fx</span><span class="formula-preview" id="formula-preview"></span></div><div class="grid-scroll"><table class="grid" id="worksheet" aria-label="편집 가능한 엑셀 예제 데이터"></table></div></div>
+<div class="legend"><span><i class="swatch"></i>합산할 참조 셀</span><span><i class="swatch green"></i>수식 입력 및 결과 셀</span></div>
 </div>
-<p class="result">계산 결과: <strong>60</strong></p>
-<p>A2:A4 범위의 숫자를 모두 더합니다.</p>
-<script>TSV['basic']="값\n10\n20\n30";</script>
-</details><details>
-<summary>실무 예제 · 영업 — 영업팀 월 매출 합계 (단위: 만원)</summary>
-<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>담당자</td><td>1월 매출</td></tr><tr><td class="rownum">2</td><td>김민수</td><td>1200</td></tr><tr><td class="rownum">3</td><td>이서연</td><td>950</td></tr><tr><td class="rownum">4</td><td>박준호</td><td>1430</td></tr><tr><td class="rownum">5</td><td>최지우</td><td>870</td></tr></table></div>
-<p>사용 수식</p>
-<pre><code id="practical-formula">=SUM(B2:B5)</code></pre>
-<div class="btnrow">
-<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
-<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+<aside class="summary">
+<h4>계산 결과</h4><div class="result-big" aria-live="polite"><span id="big-result"></span> <span class="unit" id="unit"></span></div>
+<div class="formula-box"><small><span id="target-cell"></span> 셀에 입력할 수식</small><code id="current-formula"></code></div>
+<button class="btn" id="copy-formula" style="width:100%">수식 복사</button>
+<p class="explain" id="example-explain"></p>
+</aside>
 </div>
-<p class="result">계산 결과: <strong>4450</strong></p>
-<p>담당자 4명의 1월 매출 합계는 4,450만원입니다.</p>
-<script>TSV['practical']="담당자\t1월 매출\n김민수\t1200\n이서연\t950\n박준호\t1430\n최지우\t870";</script>
-</details>
-<h2>실무 활용 사례</h2>
-<p>회계: 월별 매출 합계 계산</p>
-<h2>자주 발생하는 오류·주의사항</h2>
-<p>텍스트와 빈 셀은 무시됩니다. 숫자가 텍스트로 저장되면 합산되지 않을 수 있습니다.</p>
-<h2>지원 엑셀 버전</h2>
-<p>모든 버전</p>
-<h2>관련 함수</h2>
-<p><a href="../sumif/">SUMIF</a> · <a href="../sumifs/">SUMIFS</a> · <a href="../average/">AVERAGE</a></p>
-
+<div class="actions"><button class="btn primary" id="copy-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>예제와 수식 함께 복사</button><button class="btn secondary" id="copy-data">데이터만 복사</button><button class="btn ghost" id="reset">초기화</button></div>
+<p class="explain">복사 후 엑셀의 A1 셀에 붙여넣으면 예제와 수식이 원래 셀 위치에 입력됩니다. 데이터만 복사한 경우 수식은 표시된 결과 셀에 별도로 입력하세요.</p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div></section>
+<div class="details">
+<section class="panel section"><h2>자주 발생하는 오류</h2><ul><li>범위 안의 빈 셀과 일반 텍스트는 합산하지 않습니다.</li><li>숫자가 텍스트 형식으로 저장된 경우 합산되지 않을 수 있습니다.</li><li>합계 수식이 자기 자신을 포함하는 범위를 참조하면 순환 참조가 발생할 수 있습니다.</li></ul></section>
+<section class="panel section"><h2>관련 함수</h2><ul><li>조건 한 가지를 기준으로 합산하려면 SUMIF</li><li>여러 조건을 기준으로 합산하려면 SUMIFS</li><li>합계가 아니라 평균을 구하려면 AVERAGE</li></ul><div class="related"><a href="https://pyeongilnam.github.io/excel/sumif/">SUMIF</a><a href="https://pyeongilnam.github.io/excel/sumifs/">SUMIFS</a><a href="https://pyeongilnam.github.io/excel/average/">AVERAGE</a></div></section>
+</div>
+<footer>엑셀 함수 백과사전</footer>
 </main>
-</div>
 <script>
-function copyText(text,btn){
- navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+"use strict";
+const examples=[
+ {tab:"실무 · 매출 합계",title:"영업팀 월별 매출 합산",desc:"영업 담당자별 매출 전체를 합산하는 실무 예제입니다.",headers:["담당자","1월 매출 (만원)"],rows:[["김민수",1200],["이서연",950],["박준호",1430],["최지우",870]],refs:["B2","B3","B4","B5"],target:"B6",formula:"=SUM(B2:B5)",unit:"만원",explain:"B2부터 B5까지의 매출을 합산해 B6 셀에 표시합니다."},
+ {tab:"기본 · 연속 범위",title:"연속된 숫자 합산",desc:"A2부터 A4까지 세 숫자를 더합니다.",headers:["값"],rows:[[10],[20],[30]],refs:["A2","A3","A4"],target:"A5",formula:"=SUM(A2:A4)",unit:"",explain:"콜론(:)은 시작 셀부터 끝 셀까지의 연속된 범위를 뜻합니다."},
+ {tab:"응용 · 개별 셀",title:"선택한 품목만 합산",desc:"전체 금액 중 이번에 발주할 품목의 금액만 더합니다.",headers:["품목","금액 (원)"],rows:[["볼트",5000],["가스켓",8000],["센서",32000],["커넥터",15000]],refs:["B2","B4","B5"],target:"B6",formula:"=SUM(B2,B4,B5)",unit:"원",explain:"쉼표(,)로 개별 셀을 지정합니다. B3의 가스켓 금액은 합계에서 제외됩니다."},
+ {tab:"응용 · 여러 범위",title:"물품대와 운송비의 전체 합계",desc:"서로 떨어져 있는 물품대와 운송비 열을 한 수식으로 합산합니다.",headers:["항목","물품대 (원)","비고","운송비 (원)"],rows:[["발주 1",100000,"항공",20000],["발주 2",150000,"해상",30000],["발주 3",80000,"택배",5000]],refs:["B2","B3","B4","D2","D3","D4"],target:"B5",formula:"=SUM(B2:B4,D2:D4)",unit:"원",explain:"연속된 범위를 쉼표로 구분하면 여러 범위를 함께 더할 수 있습니다."}
+];
+const states=examples.map(ex=>ex.rows.map(row=>row.map(v=>typeof v==="number"?String(v):v)));
+const $=id=>document.getElementById(id);
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let active=0;
+const format=v=>new Intl.NumberFormat("ko-KR",{maximumFractionDigits:12}).format(v);
+function locate(ref){return [Number(ref.slice(1))-2,alphabet.indexOf(ref[0])]}
+function append(parent,tag,text,cls){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;parent.append(el);return el;}
+function setStatus(text){$("status").textContent=text;}
+function calc(){
+ const ex=examples[active], state=states[active];let total=0,invalid=false;
+ for(const ref of ex.refs){const [r,c]=locate(ref);let v=state[r][c];const input=$("cell-"+ref);if(input&&input.validity.badInput){invalid=true;break}if(v.trim()==="")continue;let n=Number(v);if(!Number.isFinite(n)){invalid=true;break}total+=n;}
+ if(!Number.isFinite(total))invalid=true;
+ const out=invalid?"값 확인":format(total);
+ $("big-result").textContent=out;$("result-cell").textContent=out;
+ return !invalid;
 }
+function render(){
+ const ex=examples[active],rows=states[active];setStatus("");$("example-title").textContent=ex.title;$("example-desc").textContent=ex.desc;$("cellref").textContent=ex.target;$("formula-preview").textContent=ex.formula;$("target-cell").textContent=ex.target;$("current-formula").textContent=ex.formula;$("unit").textContent=ex.unit;$("example-explain").textContent=ex.explain;
+ const tabs=$("tabs");tabs.replaceChildren();
+ examples.forEach((e,i)=>{const b=append(tabs,"button",e.tab,"tab");b.type="button";b.id="tab-"+i;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(i===active));b.setAttribute("aria-controls","example-panel");b.tabIndex=i===active?0:-1;b.addEventListener("click",()=>{active=i;render();$("tab-"+i).focus()});b.addEventListener("keydown",event=>{let next;if(event.key==="ArrowRight")next=(i+1)%examples.length;else if(event.key==="ArrowLeft")next=(i+examples.length-1)%examples.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=examples.length-1;else return;event.preventDefault();active=next;render();$("tab-"+next).focus()});});
+ $("example-panel").setAttribute("aria-labelledby","tab-"+active);
+ const table=$("worksheet");table.replaceChildren();const thead=append(table,"thead");const thRow=append(thead,"tr");append(thRow,"th","","index corner");ex.headers.forEach((_,i)=>{const h=append(thRow,"th",alphabet[i]);h.scope="col"});const tbody=append(table,"tbody");const head=append(tbody,"tr");append(head,"th","1","index").scope="row";ex.headers.forEach(h=>append(head,"td",h,"heading"));
+ rows.forEach((row,r)=>{const tr=append(tbody,"tr");append(tr,"th",String(r+2),"index").scope="row";row.forEach((value,c)=>{const ref=alphabet[c]+(r+2);const td=append(tr,"td");if(typeof ex.rows[r][c]==="number"){td.className="numeric "+(ex.refs.includes(ref)?"referenced":"not-referenced");const input=append(td,"input");input.id="cell-"+ref;input.type="number";input.step="any";input.inputMode="decimal";input.setAttribute("aria-label",ref+" "+ex.headers[c]);input.value=value;input.addEventListener("input",()=>{states[active][r][c]=input.value;calc();setStatus("")});}else td.textContent=value;})});
+ const tr=append(tbody,"tr");append(tr,"th",String(rows.length+2),"index").scope="row";ex.headers.forEach((_,c)=>{if(alphabet[c]===ex.target[0]){const td=append(tr,"td","","result");td.id="result-cell";td.title=ex.formula;}else append(tr,"td",c===0?"합계":"","result-label")});
+ calc();
+}
+function toTSV(includeFormula){const ex=examples[active];const rows=[ex.headers,...states[active].map(row=>row.slice())];if(includeFormula){const result=ex.headers.map(()=> "");if(ex.target[0]!=="A")result[0]="합계";result[alphabet.indexOf(ex.target[0])]=ex.formula;rows.push(result)}return rows.map(row=>row.join("\t")).join("\n")}
+async function copy(text,msg){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);setStatus(msg);return}}catch(_){}const area=document.createElement("textarea");area.value=text;area.setAttribute("readonly","");area.style.position="fixed";area.style.left="-9999px";document.body.append(area);const prior=document.activeElement;area.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}area.remove();if(prior&&prior.focus)prior.focus();setStatus(ok?msg:"복사할 수 없습니다. 브라우저의 클립보드 권한을 확인하세요.")}
+$("copy-formula").addEventListener("click",()=>copy(examples[active].formula,"수식을 복사했습니다."));
+$("copy-syntax").addEventListener("click",()=>copy($("syntax-code").textContent,"함수 구문을 복사했습니다."));
+$("copy-all").addEventListener("click",()=>{if(calc())copy(toTSV(true),"예제와 수식을 복사했습니다. 엑셀 A1 셀에 붙여넣으세요.");else setStatus("잘못 입력된 숫자를 수정한 뒤 복사해 주세요.")});
+$("copy-data").addEventListener("click",()=>{if(calc())copy(toTSV(false),"데이터를 복사했습니다. 엑셀 A1 셀에 붙여넣으세요.");else setStatus("잘못 입력된 숫자를 수정한 뒤 복사해 주세요.")});
+$("reset").addEventListener("click",()=>{states[active]=examples[active].rows.map(row=>row.map(v=>typeof v==="number"?String(v):v));render();setStatus("예제 데이터를 초기화했습니다.");$("reset").focus()});
+render();
 </script>
 </body>
 </html>
