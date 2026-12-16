@@ -1,106 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COUNTIFS 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전</title>
-<meta name="description" content="엑셀 COUNTIFS 함수: 여러 조건을 모두 만족하는 셀 개수를 셉니다. 구문 =COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
-<link rel="canonical" href="https://pyeongilnam.github.io/excel/countifs/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="COUNTIFS 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전">
-<meta property="og:description" content="엑셀 COUNTIFS 함수: 여러 조건을 모두 만족하는 셀 개수를 셉니다. 구문 =COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
-<meta property="og:url" content="https://pyeongilnam.github.io/excel/countifs/">
-<meta name="robots" content="index,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="엑셀 COUNTIFS 함수의 기본 사용법과 실무 예제를 직접 수정하고 계산하며 학습하세요. 예제 데이터와 수식을 엑셀로 복사할 수 있습니다.">
+<title>COUNTIFS 함수 사용법 | 엑셀 함수 백과사전</title>
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#000}
-.wrap{max-width:1060px;margin:0 auto}
-.head{background:#0f2a43;border-radius:14px;padding:22px;margin-bottom:18px}
-.head h1{color:#fff;margin:0 0 6px;font-size:24px}
-.head p{color:#c8dbe2;margin:0;font-size:14px;line-height:1.6}
-.card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);line-height:1.8}
-h2{font-size:18px;margin:22px 0 8px}
-h2:first-child{margin-top:0}
-code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:14px;word-break:break-all}
-pre{background:#f1f5f9;border-radius:10px;padding:14px;overflow-x:auto}
-pre code{background:none;padding:0}
-a{color:#0f766e}
-.badge{display:inline-block;background:#ccfbf1;border:1px solid #0f766e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.fn{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;color:#000;text-decoration:none}
-.fn strong{font-size:17px}
-.fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
-button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
-.empty{display:none;text-align:center;padding:32px 16px;color:#333}
-details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
-summary{font-weight:700;cursor:pointer;font-size:16px}
-.sheetwrap{overflow-x:auto;margin:12px 0}
-table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
-table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
-table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
-table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.result{font-size:16px}
-@media(max-width:640px){.controls{grid-template-columns:1fr}}
+:root{color-scheme:light;--bg:#f3f6f7;--paper:#fff;--ink:#182b30;--muted:#60747b;--line:#dbe4e7;--teal:#087c72;--dark:#075c55;--mint:#e5f5f0;--blue:#eaf2ff;--blue-line:#93b6eb;--green:#dcf3e5;--green-line:#59a67c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #68b7fa;outline-offset:2px}a{color:var(--dark);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1060px;margin:auto;padding:28px 24px 56px}.back{font-size:13px;font-weight:650}.hero{margin:22px 0 24px}.eyebrow{color:var(--teal);font-size:13px;font-weight:750;margin:0 0 4px}.hero h1{margin:0;font-size:clamp(34px,5vw,49px);line-height:1.2;letter-spacing:-2px}.hero p{font-size:17px;margin:10px 0 0;color:var(--muted)}.panel{border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 3px 14px #103b3b06;overflow:hidden}.section{padding:22px 24px}.section h2{font-size:19px;letter-spacing:-.4px;margin:0 0 6px}.section h3{font-size:15px;margin:0 0 8px}.section p{margin:5px 0;color:var(--muted)}.syntax{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f1f5f6;border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:13px}code{font-family:Consolas,"SFMono-Regular",monospace;font-size:14px;color:#155a51;overflow-wrap:anywhere}.arg{margin:12px 0 0;display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.arg strong{color:var(--ink)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #9bbcb7;background:white;color:var(--dark);font-weight:700;padding:9px 13px;border-radius:8px;white-space:nowrap;transition:background .15s}.btn:hover{background:var(--mint)}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);padding:12px 16px}.btn.primary:hover{background:var(--dark)}.btn.ghost{border-color:var(--line);color:var(--muted)}.btn svg{width:16px;height:16px;flex:none}.learn{margin-top:20px}.learn-head{padding:22px 24px 15px}.learn-head h2{font-size:23px;letter-spacing:-.7px;margin:0}.learn-head p{margin:4px 0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;padding:0 24px 16px;overflow-x:auto;scrollbar-width:thin}.tab{white-space:nowrap;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-weight:700;font-size:13px}.tab[aria-selected="true"]{background:var(--mint);border-color:#64ac9e;color:var(--dark)}.tab:hover{color:var(--dark)}
+.example{border-top:1px solid var(--line);padding:21px 24px 24px}.example h3{margin:0;font-size:19px;letter-spacing:-.4px}.example>p{color:var(--muted);margin:5px 0 18px}.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}.sheet{border:1px solid #bccacf;border-radius:9px;overflow:hidden}.sheetbar{background:#f4f6f7;border-bottom:1px solid #cbd5d9;display:flex;align-items:center;height:39px}.cellref{font-size:12px;font-family:Consolas,monospace;font-weight:700;min-width:56px;text-align:center}.fx{font-family:Georgia,serif;font-style:italic;font-weight:bold;color:#6c8087;padding:0 9px;border-left:1px solid #cbd5d9}.formula-preview{font:bold 13px/1.2 Consolas,monospace;padding:5px 8px;border-left:1px solid #cbd5d9;overflow:auto;white-space:nowrap;flex:1;margin-right:8px}.grid-scroll{overflow-x:auto}.grid{width:100%;border-collapse:collapse;background:white;table-layout:auto;font-size:13px;min-width:235px}.grid td,.grid th{border-right:1px solid #cdd7da;border-bottom:1px solid #cdd7da;height:46px;min-width:73px;padding:0 10px;white-space:nowrap}.grid td:last-child,.grid th:last-child{border-right:0}.grid tr:last-child td,.grid tr:last-child th{border-bottom:0}.grid thead th{height:30px;background:#e9eef0;text-align:center;font-weight:650;color:#5a6b71}.grid .index{min-width:36px;width:36px;background:#e9eef0;padding:0 4px;text-align:center;color:#627178;font-weight:550;font-size:12px}.grid .corner{background:#dfe6e8}.grid .heading{font-weight:730;background:#f9fbfc}.grid .numeric{padding:0;text-align:right}.grid .referenced{background:var(--blue);box-shadow:inset 0 0 0 1px var(--blue-line)}.grid input{appearance:textfield;-moz-appearance:textfield;width:100%;min-width:68px;text-align:right;border:0;background:transparent;padding:9px;color:#183a67;font-weight:650}.grid input::-webkit-inner-spin-button,.grid input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.grid .text-edit input{text-align:left}.grid input::placeholder{color:#8492a0;font-weight:400}.grid input:focus{background:white;outline:2px solid #3d78c8;outline-offset:-2px}.grid .not-referenced input{color:#63717a}.grid .result{background:var(--green);box-shadow:inset 0 0 0 2px var(--green-line);color:#145d36;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.grid .result-label{font-weight:750}.legend{display:flex;flex-wrap:wrap;gap:13px;color:var(--muted);font-size:12px;margin:10px 0 0}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:14px;height:14px;border:1px solid var(--blue-line);background:var(--blue);border-radius:3px}.swatch.green{background:var(--green);border-color:var(--green-line)}.summary{border:1px solid var(--line);border-radius:10px;padding:16px;background:#f9fbfb}.summary h4{margin:0 0 7px;font-size:13px;color:var(--muted)}.result-big{font-size:32px;letter-spacing:-1px;color:var(--dark);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.unit{font-size:14px;font-weight:650;color:var(--muted)}.formula-box{background:white;border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin:13px 0 10px}.formula-box small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.explain{font-size:13px;margin:8px 0 0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:16px;margin-top:15px;border-top:1px solid var(--line)}.actions .primary{flex:1}.status{min-height:21px;margin:8px 0 0;color:var(--dark);font-size:13px}.details{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.details ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}.details li+li{margin-top:7px}.related{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.related a{padding:7px 12px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:7px;background:#fff}.related a:hover{background:var(--mint)}footer{text-align:center;color:#8a999f;font-size:12px;padding-top:26px}
+@media(max-width:720px){.wrap{padding:20px 14px 36px}.section,.example{padding:18px 15px}.learn-head{padding:18px 15px 12px}.tabs{padding:0 15px 14px}.workspace,.details{grid-template-columns:1fr}.summary{padding:14px}.syntax{align-items:flex-start;flex-direction:column}.hero p{font-size:15px}.btn{font-size:13px}.actions .primary{flex-basis:100%}.actions .ghost,.actions .secondary{flex:1}.grid td,.grid th{min-width:64px;padding:0 6px}.grid .index{min-width:30px;width:30px}.grid input{min-width:54px}.grid .result{overflow-wrap:anywhere;white-space:normal}}@media(prefers-reduced-motion:reduce){*{transition:none}}
+.condition-box{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:15px}.condition-controls{display:flex;gap:8px;flex-wrap:wrap}.condition-controls input,.condition-controls select,.grid select{min-width:0;border:1px solid #a7bbb9;border-radius:7px;background:#fff;color:var(--ink);font:inherit;padding:8px 10px;font-size:13px}.condition-controls input{flex:1;min-width:75px;width:100%}.condition-controls select{flex:0 0 auto}.condition-controls select:last-child{flex:1}.grid select{width:100%;padding:6px;min-width:72px}.grid .matched{background:#dcefe9;box-shadow:inset 0 0 0 2px #249389}.swatch.match{background:#dcefe9;border-color:#249389}.grid .condition-cell{background:#fff2d8;box-shadow:inset 0 0 0 1px #d4ad62}.btn:disabled{opacity:.45;cursor:not-allowed}.control-label{font-size:13px;color:var(--muted)}
+.condition-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.condition-item{display:grid;gap:5px;min-width:0}.condition-item+.condition-item{padding-top:8px;border-top:1px dashed var(--line)}.condition-title{display:flex;justify-content:space-between;gap:6px;color:var(--ink);font-size:12px;font-weight:750}.condition-title span:last-child{font-weight:500;color:var(--muted);white-space:nowrap}.condition-field{display:flex;gap:7px;align-items:center;min-width:0}.condition-field input,.condition-field select{min-width:0;max-width:100%}.condition-field .op{flex:0 0 67px}.condition-field input{flex:1;width:0;min-width:70px}.condition-field select.value{flex:1}.condition-chip{font-size:11px;font-weight:800;color:var(--dark);background:var(--mint);padding:2px 7px;border-radius:4px;letter-spacing:.05em}.grid tr.row-match td:first-of-type:not(.result){background:#e7f4f0;color:var(--dark);font-weight:750}
 </style>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
-<script>var TSV={};</script>
-</head>
+<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" /><link rel="canonical" href="https://pyeongilnam.github.io/excel/countifs/"><meta name="robots" content="index,follow"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script></head>
 <body>
-<div class="wrap">
-<div style="margin-bottom:12px"><a href="../" style="font-weight:700;text-decoration:none">← 엑셀 함수 백과사전</a></div>
-<header class="head"><h1>COUNTIFS 함수</h1><p>여러 조건을 모두 만족하는 셀 개수를 셉니다.</p></header>
-<main class="card">
-<p><span class="badge">수학/통계</span><span class="badge">중급</span><span class="badge">Excel 2007 이상</span></p>
-<h2>함수 구문</h2>
-<pre><code id="syntax">=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)</code></pre>
-<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
-<h2>인수 설명</h2>
-<p>criteria_range1: 첫 조건 범위, criteria1: 첫 조건, 이후 쌍으로 추가</p>
-<h2>예제</h2><details open>
-<summary>기본 예제 — 두 조건을 모두 만족하는 개수</summary>
-<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>부서</td><td>점수</td></tr><tr><td class="rownum">2</td><td>영업</td><td>80</td></tr><tr><td class="rownum">3</td><td>영업</td><td>70</td></tr><tr><td class="rownum">4</td><td>구매</td><td>90</td></tr></table></div>
-<p>사용 수식</p>
-<pre><code id="basic-formula">=COUNTIFS(A2:A4,&quot;영업&quot;,B2:B4,&quot;&gt;=80&quot;)</code></pre>
-<div class="btnrow">
-<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
-<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+<main class="wrap">
+<a class="back" href="https://pyeongilnam.github.io/excel/">← 엑셀 함수 백과사전</a>
+<header class="hero"><p class="eyebrow">통계 함수</p><h1>COUNTIFS 함수</h1><p>여러 범위의 조건을 모두 만족하는 항목의 개수를 구합니다.</p></header>
+<section class="panel section" aria-labelledby="syntax-title">
+<h2 id="syntax-title">함수 구문</h2>
+<div class="syntax"><code id="syntax-code">=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)</code><button class="btn" id="copy-syntax">구문 복사</button></div>
+<div class="arg"><span><strong>criteria_range1</strong> · 첫 번째 조건 범위</span><span><strong>criteria1</strong> · 첫 번째 조건 <br> <strong>criteria_range2, criteria2</strong> · 두 번째 조건 범위와 조건 (선택)</span></div>
+</section>
+<section class="panel learn" aria-labelledby="learn-title">
+<div class="learn-head"><h2 id="learn-title">직접 실습하기</h2><p>예제 데이터와 조건을 바꾸면 모든 조건을 충족하는 행이 강조됩니다.</p></div>
+<div class="tabs" role="tablist" aria-label="COUNTIFS 실습 예제" id="tabs"></div>
+<div class="example" id="example-panel" role="tabpanel" tabindex="0">
+<h3 id="example-title"></h3><p id="example-desc"></p>
+<div class="workspace">
+<div>
+<div class="sheet"><div class="sheetbar"><span class="cellref" id="cellref"></span><span class="fx" aria-hidden="true">fx</span><span class="formula-preview" id="formula-preview"></span></div><div class="grid-scroll"><table class="grid" id="worksheet" aria-label="편집 가능한 엑셀 예제 데이터"></table></div></div>
+<div class="legend"><span><i class="swatch"></i>조건 확인 범위</span><span><i class="swatch match"></i>모든 조건을 충족한 행</span><span><i class="swatch green"></i>수식 입력 및 결과 셀</span></div>
 </div>
-<p class="result">계산 결과: <strong>1</strong></p>
-<p>영업이면서 80점 이상인 행은 1개입니다.</p>
-<script>TSV['basic']="부서\t점수\n영업\t80\n영업\t70\n구매\t90";</script>
-</details><details>
-<summary>실무 예제 · 영업 — 서울 지역 완료 주문 건수</summary>
-<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rownum">1</td><td>지역</td><td>상태</td><td>금액</td></tr><tr><td class="rownum">2</td><td>서울</td><td>완료</td><td>120</td></tr><tr><td class="rownum">3</td><td>서울</td><td>진행중</td><td>80</td></tr><tr><td class="rownum">4</td><td>부산</td><td>완료</td><td>95</td></tr><tr><td class="rownum">5</td><td>서울</td><td>완료</td><td>150</td></tr></table></div>
-<p>사용 수식</p>
-<pre><code id="practical-formula">=COUNTIFS(A2:A5,&quot;서울&quot;,B2:B5,&quot;완료&quot;)</code></pre>
-<div class="btnrow">
-<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
-<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+<aside class="summary">
+<div class="condition-box"><h4>조건 설정</h4><div id="condition-controls" class="condition-controls"></div><p class="explain" id="condition-hint"></p></div>
+<h4>계산 결과</h4><div class="result-big" aria-live="polite"><span id="big-result"></span> <span class="unit" id="unit"></span></div>
+<div class="explain" id="calculation-detail" aria-live="polite"></div>
+<div class="formula-box"><small><span id="target-cell"></span> 셀에 입력할 수식</small><code id="current-formula"></code></div>
+<button class="btn" id="copy-formula" style="width:100%">수식 복사</button>
+<p class="explain" id="example-explain"></p>
+</aside>
 </div>
-<p class="result">계산 결과: <strong>2</strong></p>
-<p>서울이면서 상태가 완료인 주문은 2건입니다.</p>
-<script>TSV['practical']="지역\t상태\t금액\n서울\t완료\t120\n서울\t진행중\t80\n부산\t완료\t95\n서울\t완료\t150";</script>
-</details>
-<h2>실무 활용 사례</h2>
-<p>인사: 부서와 평가 등급 조건을 모두 만족하는 인원 수</p>
-<h2>자주 발생하는 오류·주의사항</h2>
-<p>모든 조건 범위의 행·열 크기가 같아야 합니다.</p>
-<h2>지원 엑셀 버전</h2>
-<p>Excel 2007 이상</p>
-<h2>관련 함수</h2>
-<p><a href="../countif/">COUNTIF</a> · <a href="../sumifs/">SUMIFS</a></p>
-
+<div class="actions"><button class="btn primary" id="copy-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>예제와 수식 함께 복사</button><button class="btn secondary" id="copy-data">데이터만 복사</button><button class="btn ghost" id="reset">초기화</button></div>
+<p class="explain">복사 후 엑셀의 A1 셀에 붙여넣으면 예제와 수식이 원래 셀 위치에 입력됩니다. 데이터만 복사한 경우 결과 수식은 표시된 결과 셀에 별도로 입력하세요. 이 실습은 표시된 텍스트·숫자 비교·와일드카드·조건 셀 참조만 지원합니다. Excel의 모든 데이터 형식과 계산 규칙을 재현하지 않습니다.</p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div></section>
+<div class="details">
+<section class="panel section"><h2>자주 발생하는 오류</h2><ul><li>조건 범위는 모두 동일한 행 수와 열 수여야 합니다.</li><li>COUNTIFS는 AND 조건입니다. 하나라도 만족하지 않으면 해당 행은 계산하지 않습니다.</li><li>조건에는 숫자, 비교식, 텍스트 또는 셀 참조를 사용할 수 있습니다.</li><li>같은 범위를 반복 지정해 최소값과 최대값을 조건으로 설정할 수 있습니다.</li></ul></section>
+<section class="panel section"><h2>관련 함수</h2><ul><li>조건이 하나일 때: COUNTIF</li><li>여러 조건을 만족하는 금액의 합계: SUMIFS</li><li>여러 조건을 만족하는 값의 평균: AVERAGEIFS</li></ul><div class="related"><a href="https://pyeongilnam.github.io/excel/countif/">COUNTIF</a><a href="https://pyeongilnam.github.io/excel/sumifs/">SUMIFS</a><a href="https://support.microsoft.com/ko-kr/excel/functions/averageifs-function">AVERAGEIFS</a></div><p style="font-size:12px;margin-top:12px"><a href="https://support.microsoft.com/ko-kr/excel/functions/countifs-function">Microsoft 공식 COUNTIFS 함수 설명</a></p></section>
+</div>
+<footer>엑셀 함수 백과사전</footer>
 </main>
-</div>
 <script>
-function copyText(text,btn){
- navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+"use strict";
+const examples=[
+ {tab:"실무 · 업체별 미입고",title:"특정 공급업체의 미입고 발주 건수",desc:"공급업체와 입고 상태 두 조건이 동시에 일치하는 발주 건수를 계산합니다.",headers:["발주번호","공급업체","입고 상태"],rows:[["PO-001","공급사 A","미입고"],["PO-002","공급사 B","미입고"],["PO-003","공급사 A","입고완료"],["PO-004","공급사 A","미입고"],["PO-005","공급사 B","입고완료"],["PO-006","공급사 C","부분입고"]],target:"C8",criteria:[{col:1,mode:"text",label:"공급업체",value:"공급사 A",choices:["공급사 A","공급사 B","공급사 C"]},{col:2,mode:"text",label:"입고 상태",value:"미입고",choices:["미입고","입고완료","부분입고"]}],explain:"B열에서 공급업체, C열에서 입고 상태가 모두 일치하는 행만 1건으로 계산합니다."},
+ {tab:"응용 · 금액 구간",title:"최소 금액과 최대 금액 사이의 발주 건수",desc:"하나의 금액 범위에 최소값과 최대값 조건을 동시에 적용합니다.",headers:["발주번호","발주 금액 (원)"],rows:[["PO-101",85000],["PO-102",100000],["PO-103",250000],["PO-104",500000],["PO-105",600000],["PO-106",45000]],target:"B8",criteria:[{col:1,mode:"number",label:"최소 금액 (원)",op:">=",ops:[">=",">"],value:"100000"},{col:1,mode:"number",label:"최대 금액 (원)",op:"<=",ops:["<=","<"],value:"500000"}],explain:"같은 B2:B7 범위에 >= 최소 금액, <= 최대 금액을 동시에 적용하면 구간에 속하는 건수를 계산합니다."},
+ {tab:"응용 · 세 가지 조건",title:"품목코드·금액·상태로 미입고 건수 집계",desc:"품목코드 패턴, 최소 발주 금액, 입고 상태라는 세 조건을 모두 적용합니다.",headers:["품목코드","발주 금액 (원)","입고 상태"],rows:[["PCS-001",120000,"미입고"],["GBX-002",180000,"미입고"],["PCS-003",250000,"입고완료"],["PCS-004",80000,"미입고"],["PCS-005",160000,"미입고"],["PCH-001",105000,"미입고"]],target:"C8",criteria:[{col:0,mode:"wildcard",label:"품목코드 패턴",value:"PCS*"},{col:1,mode:"number",label:"최소 금액 (원)",op:">=",ops:[">=",">","<=","<","="],value:"100000"},{col:2,mode:"text",label:"입고 상태",value:"미입고",choices:["미입고","입고완료","부분입고"]}],explain:"품목코드가 PCS로 시작하고 최소 금액 이상이며 미입고인 행만 계산합니다. *는 여러 문자, ?는 한 문자를 의미합니다."},
+ {tab:"응용 · 조건 셀 참조",title:"조건 셀을 이용한 지역·상태별 건수",desc:"D2의 지역과 D3의 입고 상태를 선택하면 같은 수식으로 집계 결과가 변경됩니다.",headers:["발주번호","지역","입고 상태","조회 조건"],rows:[["PO-201","서울","미입고","서울"],["PO-202","부산","미입고","미입고"],["PO-203","서울","입고완료",""],["PO-204","인천","입고완료",""],["PO-205","부산","미입고",""],["PO-206","서울","미입고",""]],target:"C8",criteria:[{col:1,mode:"cell",label:"지역",ref:"D2",value:"서울",choices:["서울","부산","인천"]},{col:2,mode:"cell",label:"입고 상태",ref:"D3",value:"미입고",choices:["미입고","입고완료","부분입고"]}],explain:"지역 조건은 D2, 상태 조건은 D3를 참조합니다. 조건 셀을 수정해도 COUNTIFS 수식 자체는 바뀌지 않습니다."}
+];
+const $=id=>document.getElementById(id);
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let active=0;
+const originalRows=ex=>ex.rows.map(row=>row.map(v=>v===null?"":String(v)));
+const originalConditions=ex=>ex.criteria.map(c=>({value:c.value,op:c.op||"="}));
+const states=examples.map(originalRows),conditions=examples.map(originalConditions);
+function locate(ref){return [Number(ref.slice(1))-2,alphabet.indexOf(ref[0])]}
+function append(parent,tag,text,cls){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;parent.append(el);return el;}
+function setStatus(text){$("status").textContent=text;}
+function isNumeric(v){const t=String(v).trim();return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t)&&Number.isFinite(Number(t));}
+function quoteExcel(v){return '"'+String(v).replace(/"/g,'""')+'"';}
+function rangeOf(c){const col=alphabet[c.col];return col+"2:"+col+(examples[active].rows.length+1);}
+function criteriaValue(c,i){if(c.mode==="cell"){const [r,col]=locate(c.ref);return states[active][r][col];}return conditions[active][i].value;}
+function validCriteria(){return examples[active].criteria.every((c,i)=>{const v=criteriaValue(c,i);return c.mode==="number"?isNumeric(v):v!=="";});}
+function currentFormula(){
+ if(!validCriteria())return "";
+ const args=[];examples[active].criteria.forEach((c,i)=>{const v=criteriaValue(c,i);args.push(rangeOf(c));if(c.mode==="cell")args.push(c.ref);else if(c.mode==="number")args.push(quoteExcel(conditions[active][i].op+String(Number(v))));else args.push(quoteExcel(c.mode==="wildcard"&&/^[<>=]/.test(v)?"="+v:v));});
+ return "=COUNTIFS("+args.join(",")+")";
 }
+function wildcardMatcher(pattern){
+ const tokens=[];for(let i=0;i<pattern.length;i++){const c=pattern[i];if(c==="~"&&i+1<pattern.length&&"*?~".includes(pattern[i+1]))tokens.push(["literal",pattern[++i].toLowerCase()]);else if(c==="*")tokens.push(["star"]);else if(c==="?")tokens.push(["one"]);else tokens.push(["literal",c.toLowerCase()]);}
+ return {test(value){const chars=Array.from(String(value).toLowerCase());let prev=Array(chars.length+1).fill(false);prev[0]=true;for(const [type,literal] of tokens){const next=Array(chars.length+1).fill(false);if(type==="star")next[0]=prev[0];for(let j=1;j<=chars.length;j++){next[j]=type==="star"?(prev[j]||next[j-1]):prev[j-1]&&(type==="one"||chars[j-1]===literal);}prev=next;}return prev[chars.length];}};
+}
+function matches(value,c,i){
+ const v=criteriaValue(c,i);if(value==="")return false;
+ if(c.mode==="number"){if(!isNumeric(value))return false;const a=Number(value),b=Number(v);switch(conditions[active][i].op){case ">=":return a>=b;case ">":return a>b;case "<=":return a<=b;case "<":return a<b;case "=":return a===b;default:return false;}}
+ if(c.mode==="wildcard")return isNumeric(v)?isNumeric(value)&&Number(v)===Number(value):!isNumeric(value)&&wildcardMatcher(v).test(value);
+ return String(value).toLocaleLowerCase("ko-KR")===String(v).toLocaleLowerCase("ko-KR");
+}
+function calc(){
+ const ex=examples[active],state=states[active];let total=0,valid=validCriteria();const counts=ex.criteria.map(()=>0);
+ for(let r=0;r<state.length;r++){const checks=ex.criteria.map((c,i)=>valid&&matches(state[r][c.col],c,i));checks.forEach((passed,i)=>{if(passed)counts[i]++});const all=valid&&checks.every(Boolean);if(all)total++;const tr=$("data-row-"+r);if(tr)tr.classList.toggle("row-match",all);
+ for(const col of new Set(ex.criteria.map(c=>c.col))){const input=$("cell-"+alphabet[col]+(r+2));if(input&&input.parentElement)input.parentElement.classList.toggle("matched",all);}}
+ const out=valid?String(total):"조건 확인",formula=currentFormula();
+ $("big-result").textContent=out;$("result-cell").textContent=out;$("result-cell").title=formula;$("unit").textContent=valid?"건":"";
+ $("calculation-detail").textContent=valid?counts.map((n,i)=>"조건 "+(i+1)+": "+n+"건").join(" · ")+" / 모두 일치: "+total+"건":"유효한 조건을 입력해 주세요.";
+ $("formula-preview").textContent=formula||"조건을 입력하세요.";$("current-formula").textContent=formula||"조건을 입력하세요.";
+ $("copy-formula").disabled=!valid;$("copy-all").disabled=!valid;return valid;
+}
+function makeSelect(parent,items,selected,aria){const el=append(parent,"select");el.setAttribute("aria-label",aria);items.forEach(v=>{const opt=append(el,"option",v);opt.value=v;});el.value=selected;return el;}
+function buildControls(){
+ const ex=examples[active],box=$("condition-controls");box.replaceChildren();$("condition-hint").textContent="모든 조건이 참인 행만 계산합니다 (AND).";
+ ex.criteria.forEach((c,i)=>{const item=append(box,"div",undefined,"condition-item"),title=append(item,"div",undefined,"condition-title");append(title,"span",(i+1)+". "+c.label);append(title,"span",rangeOf(c));const field=append(item,"div",undefined,"condition-field");
+ if(c.mode==="cell"){append(field,"span",c.ref+" 셀에서 선택","condition-chip");return;}
+ if(c.mode==="text"){const select=makeSelect(field,c.choices,conditions[active][i].value,c.label);select.id="criterion-"+i;select.className="value";select.addEventListener("change",()=>{conditions[active][i].value=select.value;calc();setStatus("")});return;}
+ if(c.mode==="number"){const op=makeSelect(field,c.ops||[">=",">","<=","<","="],conditions[active][i].op,c.label+" 비교 연산자");op.id="operator-"+i;op.className="op";op.addEventListener("change",()=>{conditions[active][i].op=op.value;calc();setStatus("")});}
+ const input=append(field,"input");input.id="criterion-"+i;input.type=c.mode==="number"?"number":"text";input.value=conditions[active][i].value;input.setAttribute("aria-label",c.label);input.maxLength=80;input.step="any";input.addEventListener("input",()=>{conditions[active][i].value=input.value;calc();setStatus("")});
+ });
+}
+function render(){
+ const ex=examples[active],rows=states[active];setStatus("");$("example-title").textContent=ex.title;$("example-desc").textContent=ex.desc;$("cellref").textContent=ex.target;$("target-cell").textContent=ex.target;$("example-explain").textContent=ex.explain;
+ const tabs=$("tabs");tabs.replaceChildren();
+ examples.forEach((e,i)=>{const b=append(tabs,"button",e.tab,"tab");b.type="button";b.id="tab-"+i;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(i===active));b.setAttribute("aria-controls","example-panel");b.tabIndex=i===active?0:-1;b.addEventListener("click",()=>{active=i;render();$("tab-"+i).focus()});b.addEventListener("keydown",event=>{let next;if(event.key==="ArrowRight")next=(i+1)%examples.length;else if(event.key==="ArrowLeft")next=(i+examples.length-1)%examples.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=examples.length-1;else return;event.preventDefault();active=next;render();$("tab-"+next).focus()});});
+ $("example-panel").setAttribute("aria-labelledby","tab-"+active);
+ const table=$("worksheet");table.replaceChildren();const thead=append(table,"thead");const thRow=append(thead,"tr");append(thRow,"th","","index corner");ex.headers.forEach((_,i)=>{const h=append(thRow,"th",alphabet[i]);h.scope="col"});const tbody=append(table,"tbody");const head=append(tbody,"tr");append(head,"th","1","index").scope="row";ex.headers.forEach(h=>append(head,"td",h,"heading"));
+ rows.forEach((row,r)=>{const tr=append(tbody,"tr");tr.id="data-row-"+r;append(tr,"th",String(r+2),"index").scope="row";row.forEach((value,c)=>{const ref=alphabet[c]+(r+2);const td=append(tr,"td");const conditionCell=ex.criteria.find(k=>k.mode==="cell"&&k.ref===ref);const dataCriteria=ex.criteria.filter(k=>k.col===c);
+ if(conditionCell){td.className="condition-cell";const sel=makeSelect(td,conditionCell.choices,value,ref+" "+conditionCell.label);sel.id="cell-"+ref;sel.addEventListener("change",()=>{states[active][r][c]=sel.value;calc();setStatus("")});}
+ else if(dataCriteria.length){const numeric=dataCriteria.every(k=>k.mode==="number");td.className="numeric referenced"+(numeric?"":" text-edit");const input=append(td,"input");input.id="cell-"+ref;input.type=numeric?"number":"text";input.step="any";input.placeholder="빈 셀";input.autocomplete="off";input.maxLength=120;input.setAttribute("aria-label",ref+" "+ex.headers[c]);input.value=value;input.addEventListener("input",()=>{states[active][r][c]=input.value;calc();setStatus("")});}else td.textContent=value;})});
+ const tr=append(tbody,"tr");append(tr,"th",String(rows.length+2),"index").scope="row";ex.headers.forEach((_,c)=>{if(alphabet[c]===ex.target[0]){const td=append(tr,"td","","result");td.id="result-cell";}else append(tr,"td",c===0?"조건 일치 건수":"","result-label")});
+ buildControls();calc();
+}
+function safeValue(value){const v=String(value).replace(/[\t\r\n]/g," ");if(isNumeric(v)||v==="")return v;if(/^\s*[=+\-@]/.test(v))return "'"+v;return v;}
+function toTSV(includeFormula){const ex=examples[active];const rows=[ex.headers,...states[active].map(row=>row.map(safeValue))];if(includeFormula){const result=ex.headers.map(()=> "");if(ex.target[0]!=="A")result[0]="조건 일치 건수";result[alphabet.indexOf(ex.target[0])]=currentFormula();rows.push(result)}return rows.map(row=>row.join("\t")).join("\n")}
+async function copy(text,msg){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);setStatus(msg);return}}catch(_){}const area=document.createElement("textarea");area.value=text;area.setAttribute("readonly","");area.style.position="fixed";area.style.left="-9999px";document.body.append(area);const prior=document.activeElement;area.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}area.remove();if(prior&&prior.focus)prior.focus();setStatus(ok?msg:"복사할 수 없습니다. 브라우저의 클립보드 권한을 확인하세요.")}
+$("copy-formula").addEventListener("click",()=>{if(validCriteria())return copy(currentFormula(),"수식을 복사했습니다.");});
+$("copy-syntax").addEventListener("click",()=>copy($("syntax-code").textContent,"함수 구문을 복사했습니다."));
+$("copy-all").addEventListener("click",()=>{if(calc())return copy(toTSV(true),"예제와 수식을 복사했습니다. 엑셀 A1 셀에 붙여넣으세요.");else setStatus("조건을 확인한 뒤 복사해 주세요.")});
+$("copy-data").addEventListener("click",()=>copy(toTSV(false),"데이터를 복사했습니다. 엑셀 A1 셀에 붙여넣으세요."));
+$("reset").addEventListener("click",()=>{states[active]=originalRows(examples[active]);conditions[active]=originalConditions(examples[active]);render();setStatus("예제 데이터와 조건을 초기화했습니다.");$("reset").focus()});
+render();
 </script>
 </body>
 </html>
