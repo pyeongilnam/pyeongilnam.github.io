@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COUNTBLANK 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전</title>
+<meta name="description" content="엑셀 COUNTBLANK 함수: 범위에서 비어 있는 셀 개수를 셉니다. 구문 =COUNTBLANK(range) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
+<link rel="canonical" href="https://pyeongilnam.github.io/excel/countblank/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COUNTBLANK 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전">
+<meta property="og:description" content="엑셀 COUNTBLANK 함수: 범위에서 비어 있는 셀 개수를 셉니다. 구문 =COUNTBLANK(range) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
+<meta property="og:url" content="https://pyeongilnam.github.io/excel/countblank/">
+<meta name="robots" content="index,follow">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#000}
+.wrap{max-width:1060px;margin:0 auto}
+.head{background:#0f2a43;border-radius:14px;padding:22px;margin-bottom:18px}
+.head h1{color:#fff;margin:0 0 6px;font-size:24px}
+.head p{color:#c8dbe2;margin:0;font-size:14px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);line-height:1.8}
+h2{font-size:18px;margin:22px 0 8px}
+h2:first-child{margin-top:0}
+code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+pre{background:#f1f5f9;border-radius:10px;padding:14px;overflow-x:auto}
+pre code{background:none;padding:0}
+a{color:#0f766e}
+.badge{display:inline-block;background:#ccfbf1;border:1px solid #0f766e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fn{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;color:#000;text-decoration:none}
+.fn strong{font-size:17px}
+.fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
+button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
+.empty{display:none;text-align:center;padding:32px 16px;color:#333}
+details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+.sheetwrap{overflow-x:auto;margin:12px 0}
+table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
+table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
+table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{font-size:16px}
+@media(max-width:640px){.controls{grid-template-columns:1fr}}
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+<script>var TSV={};</script>
+</head>
+<body>
+<div class="wrap">
+<div style="margin-bottom:12px"><a href="../" style="font-weight:700;text-decoration:none">← 엑셀 함수 백과사전</a></div>
+<header class="head"><h1>COUNTBLANK 함수</h1><p>범위에서 비어 있는 셀 개수를 셉니다.</p></header>
+<main class="card">
+<p><span class="badge">수학/통계</span><span class="badge">초급</span><span class="badge">모든 버전</span></p>
+<h2>함수 구문</h2>
+<pre><code id="syntax">=COUNTBLANK(range)</code></pre>
+<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
+<h2>인수 설명</h2>
+<p>range: 빈 셀 개수를 셀 범위</p>
+<h2>예제</h2><details open>
+<summary>기본 예제 — 비어 있는 셀 개수</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th></tr><tr><td class="rownum">1</td><td>값</td></tr><tr><td class="rownum">2</td><td>사과</td></tr><tr><td class="rownum">3</td><td></td></tr><tr><td class="rownum">4</td><td>바나나</td></tr><tr><td class="rownum">5</td><td></td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="basic-formula">=COUNTBLANK(A2:A5)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>2</strong></p>
+<p>사과와 바나나가 들어 있는 셀을 빼고, 비어 있는 셀 2개를 셉니다.</p>
+<script>TSV['basic']="값\n사과\n\n바나나\n";</script>
+</details><details>
+<summary>실무 예제 · 구매 — 견적 회신이 오지 않은 거래처 수 확인</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>거래처</td><td>회신일</td></tr><tr><td class="rownum">2</td><td>대한상사</td><td>2026-12-10</td></tr><tr><td class="rownum">3</td><td>한빛무역</td><td></td></tr><tr><td class="rownum">4</td><td>동양물산</td><td>2026-12-12</td></tr><tr><td class="rownum">5</td><td>서해산업</td><td></td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="practical-formula">=COUNTBLANK(B2:B5)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>2</strong></p>
+<p>회신일이 비어 있는 거래처가 2곳이라, 아직 회신이 오지 않은 곳이 2곳입니다.</p>
+<script>TSV['practical']="거래처\t회신일\n대한상사\t2026-12-10\n한빛무역\t\n동양물산\t2026-12-12\n서해산업\t";</script>
+</details>
+<h2>실무 활용 사례</h2>
+<p>구매: 견적 회신이 오지 않은 거래처 수 확인</p>
+<h2>자주 발생하는 오류·주의사항</h2>
+<p>수식 결과가 빈 문자열(&quot;&quot;)인 셀도 빈 셀로 셉니다. 공백 문자나 0이 들어 있는 셀은 세지 않습니다.</p>
+<h2>지원 엑셀 버전</h2>
+<p>모든 버전</p>
+<h2>관련 함수</h2>
+<p><a href="../count/">COUNT</a> · <a href="../counta/">COUNTA</a> · <a href="../countif/">COUNTIF</a></p>
+
+</main>
+</div>
+<script>
+function copyText(text,btn){
+ navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+}
+</script>
+</body>
+</html>
