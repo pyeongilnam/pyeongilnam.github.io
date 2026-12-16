@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF 합치기·나누기 - 무료 온라인 PDF 도구</title>
+<meta name="description" content="여러 PDF 파일을 하나로 합치고, PDF에서 원하는 페이지만 추출해 나누는 무료 도구. 파일은 서버로 전송되지 않고 브라우저에서 처리됩니다.">
+<style>
+:root{color-scheme:light}
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#000}
+.wrap{max-width:640px;margin:0 auto;background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;margin:0 0 6px;color:#000}
+.sub{color:#333;font-size:14px;margin-bottom:20px;line-height:1.6}
+h2{font-size:17px;margin:24px 0 10px;color:#000}
+input[type=file]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;margin-bottom:10px}
+input[type=text]{width:100%;box-sizing:border-box;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;margin-bottom:10px;font-size:15px}
+button{padding:12px 18px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer;font-size:15px}
+button:disabled{opacity:.5;cursor:default}
+.status{font-size:14px;margin-top:12px;line-height:1.7;color:#000}
+.desc{margin-top:26px;line-height:1.8;font-size:14px;color:#000}
+.desc h2{font-size:18px}
+a{color:#0f766e}
+</style>
+</head>
+<body>
+<div style="max-width:640px;margin:0 auto 12px"><a href="./" style="color:#0f766e;font-weight:700;text-decoration:none">← 업무 계산기 홈</a></div>
+<div class="wrap">
+<h1>PDF 합치기·나누기</h1>
+<div class="sub">파일은 서버로 전송되지 않고 브라우저에서 바로 처리돼요.</div>
+
+<h2>PDF 합치기</h2>
+<input type="file" id="mergeFiles" accept="application/pdf" multiple>
+<button id="mergeBtn">선택한 PDF 합쳐서 다운로드</button>
+<div class="status" id="mergeStatus"></div>
+
+<h2>PDF 나누기 (페이지 추출)</h2>
+<input type="file" id="splitFile" accept="application/pdf">
+<input type="text" id="splitPages" placeholder="추출할 페이지 예: 1-3,5,8">
+<button id="splitBtn">선택한 페이지만 다운로드</button>
+<div class="status" id="splitStatus"></div>
+
+<div class="desc">
+<h2>PDF 합치기·나누기가 필요한 경우</h2>
+<p>계약서와 첨부 서류를 하나로 묶어 보낼 때, 긴 PDF에서 필요한 페이지만 뽑아 공유할 때 씁니다.</p>
+<h2>예시</h2>
+<p>견적서 PDF와 회사소개서 PDF를 선택해 합치면 하나의 파일로 다운로드됩니다. 나누기는 1-3,5처럼 범위를 적으면 해당 페이지만 새 PDF로 만들어요.</p>
+<p>글자 수정은 이 도구로 할 수 없어요. 페이지 합치기와 추출만 지원합니다.</p>
+</div>
+</div>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+function download(bytes,name){
+ const blob=new Blob([bytes],{type:'application/pdf'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+document.getElementById('mergeBtn').addEventListener('click',async()=>{
+ const files=[...document.getElementById('mergeFiles').files];
+ const st=document.getElementById('mergeStatus');
+ if(files.length<2){st.textContent='합칠 PDF를 2개 이상 선택하세요.';return;}
+ st.textContent='합치는 중…';
+ try{
+  const out=await PDFLib.PDFDocument.create();
+  for(const f of files){
+   const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+   const pages=await out.copyPages(doc,doc.getPageIndices());
+   pages.forEach(p=>out.addPage(p));
+  }
+  download(await out.save(),'merged.pdf');
+  st.textContent=files.length+'개 파일을 합쳐 다운로드했어요.';
+ }catch(e){st.textContent='합치기에 실패했어요. 암호가 걸린 PDF는 처리할 수 없어요.';}
+});
+document.getElementById('splitBtn').addEventListener('click',async()=>{
+ const f=document.getElementById('splitFile').files[0];
+ const spec=document.getElementById('splitPages').value.trim();
+ const st=document.getElementById('splitStatus');
+ if(!f){st.textContent='PDF 파일을 선택하세요.';return;}
+ if(!spec){st.textContent='추출할 페이지를 입력하세요. 예: 1-3,5';return;}
+ st.textContent='추출하는 중…';
+ try{
+  const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+  const total=doc.getPageCount();
+  const idx=[];
+  for(const part of spec.split(',')){
+   const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);
+   if(!m)throw new Error('bad');
+   const a=parseInt(m[1]),b=m[2]?parseInt(m[2]):a;
+   for(let i=a;i<=b;i++){if(i>=1&&i<=total)idx.push(i-1);}
+  }
+  if(!idx.length)throw new Error('bad');
+  const out=await PDFLib.PDFDocument.create();
+  const pages=await out.copyPages(doc,idx);
+  pages.forEach(p=>out.addPage(p));
+  download(await out.save(),'extracted.pdf');
+  st.textContent=idx.length+'페이지를 추출해 다운로드했어요. (전체 '+total+'페이지)';
+ }catch(e){st.textContent='추출에 실패했어요. 페이지 입력 형식을 확인하세요. 예: 1-3,5';}
+});
+</script>
+</body>
+</html>
