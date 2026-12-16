@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" /><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>간편 CBM 계산기 - 박스 부피·컨테이너 적재 개수 계산</title>
-<meta name="description" content="가로·세로·높이를 입력하면 CBM, 부피무게, 20FT·40FT·40HQ 컨테이너 적재 가능 개수를 바로 계산합니다.">
+<title>CBM 계산기 - 박스 부피·컨테이너 적재 개수·부피무게 계산 | CBM Calculator</title>
+<meta name="description" content="가로·세로·높이·수량을 입력하면 CBM, 컨테이너(20FT·40FT·40HQ) 적재 가능 개수, 부피무게를 바로 계산합니다. Free CBM calculator for shipping volume.">
 <style>
 body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#222}
 .wrap{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
@@ -20,7 +20,7 @@ input{width:100%;box-sizing:border-box;margin-top:5px;padding:11px;border-radius
 .note{font-size:12px;color:#888;margin-top:14px;line-height:1.6}
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}}
 </style>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script></head>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script><link rel="canonical" href="https://pyeongilnam.github.io/cbm.html"><meta property="og:type" content="website"><meta property="og:title" content="CBM 계산기 - 박스 부피·컨테이너 적재 개수·부피무게 계산 | CBM Calculator"><meta property="og:description" content="가로·세로·높이·수량을 입력하면 CBM, 컨테이너(20FT·40FT·40HQ) 적재 가능 개수, 부피무게를 바로 계산합니다. Free CBM calculator for shipping volume."><meta property="og:url" content="https://pyeongilnam.github.io/cbm.html"><meta property="og:locale" content="ko_KR"><meta name="robots" content="index,follow"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CBM 계산기", "url": "https://pyeongilnam.github.io/cbm.html", "description": "가로·세로·높이·수량을 입력하면 CBM, 컨테이너(20FT·40FT·40HQ) 적재 가능 개수, 부피무게를 바로 계산합니다. Free CBM calculator for shipping volume.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": ["ko", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script></head>
 <body><div style="max-width:1060px;margin:0 auto 12px;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif"><a href="./" style="color:#0f766e;font-weight:700;text-decoration:none">← 업무 계산기 홈</a></div>
 <div class="wrap">
 <h1>간편 CBM 계산기</h1>
@@ -71,5 +71,5 @@ document.querySelectorAll('.units button').forEach(b=>{
 ['L','W','H','Q'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
-</body>
+<div style="max-width:640px;margin:16px auto;line-height:1.8;font-size:14px;background:#fff;border-radius:16px;padding:24px"><h2>CBM 계산 원리</h2><p>CBM = 가로(cm) × 세로(cm) × 높이(cm) ÷ 1,000,000 입니다. 해상 운임과 컨테이너 적재량 계산에 씁니다.</p><h3>사용 방법</h3><p>박스 크기와 수량을 입력하면 1개 부피, 전체 부피, 컨테이너 적재 가능 개수, 부피무게가 바로 나옵니다.</p><h3>예시</h3><p>60×40×40cm 박스 100개는 전체 9.6CBM입니다.</p></div><nav aria-label="관련 도구" style="max-width:1060px;margin:20px auto;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;font-size:14px;line-height:2;background:#fff;border-radius:16px;padding:20px 24px"><h2 style="font-size:16px;margin:0 0 8px;color:#000">관련 도구</h2><a href="./" style="color:#0f766e">홈</a> · <a href="cbm.html" style="color:#0f766e">CBM 계산기</a> · <a href="timezone.html" style="color:#0f766e">시차 계산기</a> · <a href="incoterms.html" style="color:#0f766e">인코텀즈 2020</a> · <a href="import-cost.html" style="color:#0f766e">수입원가 계산기</a> · <a href="image-resizer.html" style="color:#0f766e">이미지 크기 조절기</a> · <a href="pdf.html" style="color:#0f766e">PDF 합치기·나누기</a></nav></body>
 </html>
