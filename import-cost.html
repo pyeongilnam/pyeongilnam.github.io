@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" /><meta name="viewport" content="width=device-width, initial-scale=1"><title>간편 수입원가 계산기</title><meta name="description" content="물품대, 환율, 운임, 보험료, 관세율과 국내 부대비로 예상 수입원가를 손쉽게 계산하세요."></head><body style="margin:0;padding:16px;background:#f4f8f8"><div style="max-width:1060px;margin:0 auto 12px;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif"><a href="./" style="color:#0f766e;font-weight:700;text-decoration:none">← 업무 계산기 홈</a> <span style="color:#666">· CBM · 시차 · 인코텀즈</span></div><style>
+.slc26{--ink:#183746;--muted:#58717b;--line:#d7e4e5;--accent:#146c5a;max-width:900px;margin:20px auto;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;text-align:left;box-sizing:border-box}
+.slc26 *{box-sizing:border-box}
+.slc26 h2,.slc26 h3,.slc26 p{margin:0}
+.slc26 .slc-top{border-top:5px solid var(--accent);padding:22px 24px 18px;border-radius:15px 15px 0 0;border-left:1px solid var(--line);border-right:1px solid var(--line);background:#f6fbf8;display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.slc26 h2{font-size:clamp(25px,4vw,32px);line-height:1.2;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.slc26 .slc-top p{font-size:13px;color:var(--muted);margin-top:6px}
+.slc26 button,.slc26 select,.slc26 input{font:inherit}
+.slc26 button{font-weight:700;cursor:pointer;border:1px solid #c7d8d7;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;padding:8px 12px}
+.slc26 button:hover{background:#e9f6ef}
+.slc26 .slc-actions{display:flex;gap:6px}
+.slc26 .slc-main{display:grid;grid-template-columns:1fr .88fr;gap:18px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 15px 15px;padding:24px}
+.slc26 .slc-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px;align-content:start}
+.slc26 .slc-field{min-width:0}
+.slc26 .slc-full{grid-column:1/-1}
+.slc26 label{display:block;font-size:13px;color:#264c53;font-weight:750;margin-bottom:5px}
+.slc26 input,.slc26 select{width:100%;height:43px;border:1px solid #c5d7d7;border-radius:8px;padding:8px 11px;color:#173946;background:#fbfdfc;min-width:0;font-variant-numeric:tabular-nums}
+.slc26 input:focus-visible,.slc26 select:focus-visible,.slc26 button:focus-visible{outline:2px solid #279e81;outline-offset:2px}
+.slc26 .slc-currency{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:6px}
+.slc26 .slc-help{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.slc26 .slc-tip{grid-column:1/-1;margin:0;background:#f0f6f2;border-left:3px solid var(--accent);border-radius:0 7px 7px 0;padding:9px 11px;font-size:12px;color:#3b675e}
+.slc26 .slc-result{background:#f4f8f7;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.slc26 .slc-result h3{font-size:16px;font-weight:800;margin-bottom:10px;color:var(--ink)}
+.slc26 .slc-primary{padding:18px 15px;background:#12644f;border-radius:10px;color:#fff}
+.slc26 .slc-primary p{font-size:12px;color:#d1f1e4;font-weight:650}
+.slc26 .slc-primary strong{font-size:clamp(24px,3.5vw,31px);letter-spacing:-.035em;display:block;line-height:1.3;margin-top:5px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#fff}
+.slc26 .slc-line{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #dbe6e2;font-size:13px}
+.slc26 .slc-line span{color:#4e6e73}
+.slc26 .slc-line strong{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.slc26 .slc-sum{font-size:14px;font-weight:750}
+.slc26 .slc-sum span{color:var(--ink)}
+.slc26 .slc-status{background:#fff2d7;padding:8px 10px;border-radius:7px;font-size:12px;margin-bottom:10px;color:#815620}
+.slc26 [hidden]{display:none!important}
+.slc26 .slc-foot{margin:12px 0;font-size:12px;color:var(--muted);line-height:1.6}
+.slc26 .slc-foot a{color:var(--accent);text-decoration:underline}
+@media(max-width:700px){.slc26 .slc-main{grid-template-columns:1fr;padding:16px}.slc26 .slc-top{padding:18px 16px}}
+@media(max-width:335px){.slc26 .slc-fields{grid-template-columns:1fr}.slc26 .slc-full,.slc26 .slc-tip{grid-column:auto}}
+</style>
+<section class="slc26" aria-label="간편 수입원가 계산기">
+  <div class="slc-top"><div><h2>간편 수입원가 계산기</h2><p>물품대, 운임, 보험료와 관세를 입력하면 예상 원가가 계산됩니다.</p></div><div class="slc-actions"><button type="button" data-simple-demo>예시 입력</button><button type="button" data-simple-reset>초기화</button></div></div>
+  <div class="slc-main">
+    <div class="slc-fields">
+      <div class="slc-field slc-full"><label for="slc26-goods">물품대 (인보이스 총액)</label><div class="slc-currency"><input type="number" id="slc26-goods" data-s="goods" min="0" step="any" placeholder="예: 10000"><select data-s="currency" aria-label="물품대 통화"><option value="USD">USD</option><option value="EUR">EUR</option><option value="CNY">CNY</option><option value="JPY">JPY</option><option value="GBP">GBP</option><option value="KRW">KRW</option></select></div></div>
+      <div class="slc-field"><label for="slc26-rate">환율 (원)</label><input id="slc26-rate" data-s="rate" type="number" min="0" step="any" placeholder="예: 1400"><p class="slc-help">외화 1단위당 원화 금액</p></div>
+      <div class="slc-field"><label for="slc26-qty">수량 (EA) · 선택</label><input id="slc26-qty" data-s="qty" type="number" min="1" step="1" value="1"><p class="slc-help">개당 원가 산출에 사용</p></div>
+      <div class="slc-field"><label for="slc26-freight">별도 해외 운송비 (원)</label><input id="slc26-freight" data-s="freight" type="number" min="0" step="any" value="0"><p class="slc-help">수입항까지 운임·픽업·현지 취급비</p></div>
+      <div class="slc-field"><label for="slc26-insurance">별도 보험료 (원)</label><input id="slc26-insurance" data-s="insurance" type="number" min="0" step="any" value="0"><p class="slc-help">수입항까지 적하보험</p></div>
+      <p class="slc-tip">CIF·CIP 등 인보이스에 운임 또는 보험료가 포함되어 있으면 해당 비용은 중복 입력하지 마세요.</p>
+      <div class="slc-field"><label for="slc26-duty">적용 관세율 (%)</label><input id="slc26-duty" data-s="duty" type="number" min="0" step="any" placeholder="예: 8"><p class="slc-help">FTA 무관세인 경우 0 입력</p></div>
+      <div class="slc-field"><label for="slc26-local">국내·기타 비용 (원)</label><input id="slc26-local" data-s="local" type="number" min="0" step="any" value="0"><p class="slc-help">통관·도착지 취급·국내 운송·은행 수수료 등 (VAT 제외)</p></div>
+    </div>
+    <aside class="slc-result" aria-label="계산 결과">
+      <h3>계산 결과</h3>
+      <div class="slc-status" data-simple-status role="status" hidden></div>
+      <div class="slc-primary"><p>예상 수입원가 (부가세 제외)</p><strong data-simple-out="net">—</strong></div>
+      <div class="slc-line"><span>원화 환산 물품대</span><strong data-simple-out="goodsKRW">—</strong></div>
+      <div class="slc-line"><span>해외 운송비 + 보험료</span><strong data-simple-out="shipping">—</strong></div>
+      <div class="slc-line"><span>예상 관세</span><strong data-simple-out="dutyKRW">—</strong></div>
+      <div class="slc-line"><span>국내·기타 비용</span><strong data-simple-out="local">—</strong></div>
+      <div class="slc-line"><span>수입 부가세 (10%)</span><strong data-simple-out="vat">—</strong></div>
+      <div class="slc-line slc-sum"><span>수입 부가세 포함 예상액</span><strong data-simple-out="total">—</strong></div>
+      <div class="slc-line slc-sum"><span>EA당 원가 (부가세 제외)</span><strong data-simple-out="unit">—</strong></div>
+      <p class="slc-help" style="margin-top:10px">부가세 제외 원가는 매입세액 공제가 가능한 사업자의 예산 검토용입니다. 국내 용역에 부과되는 별도 VAT는 포함하지 않습니다.</p>
+    </aside>
+  </div>
+  <div class="slc-foot"><p>대한민국 일반 수입 거래의 견적용 추정치입니다. 단일 환율을 결제 및 관세 계산에 공통 적용하며, 수입항까지 비용을 관세 과세가격에 포함한다고 가정합니다. DDP, 수입 후 운송비가 포함된 DAP·DPU/CPT·CIP 인보이스, 법정 가산·차감, 개별소비세 및 기타 특수세액은 이 간편 계산 방식에 맞지 않을 수 있습니다. 실제 신고 시 적용 과세환율·세율을 별도 확인하세요.</p><p>참고: <a target="_blank" rel="noopener" href="https://law.go.kr/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=900018850">관세법 제30조</a> · <a target="_blank" rel="noopener" href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1016834909">부가가치세법 제29조</a> · <a target="_blank" rel="noopener" href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031740075">제30조</a></p></div>
+</section>
+<script>
+(function(){
+"use strict";
+const root=document.currentScript.previousElementSibling;
+const f=Object.fromEntries(Array.from(root.querySelectorAll("[data-s]")).map(e=>[e.dataset.s,e]));
+const outputs=root.querySelectorAll("[data-simple-out]");
+const status=root.querySelector("[data-simple-status]");
+const won=n=>n===null?"—":new Intl.NumberFormat("ko-KR",{maximumFractionDigits:0}).format(n)+"원";
+let lastCurrency=f.currency.value;
+function calc(d){
+ const goodsKRW=d.goods*d.rate;
+ const shipping=d.freight+d.insurance;
+ const customs=goodsKRW+shipping;
+ const dutyKRW=customs*d.duty/100;
+ const vat=(customs+dutyKRW)*.1;
+ const net=customs+dutyKRW+d.local;
+ return {goodsKRW,shipping,dutyKRW,vat,net,local:d.local,total:net+vat,unit:d.qty===null?null:net/d.qty};
+}
+function show(){
+ try{
+  const krw=f.currency.value==="KRW";
+  if(f.currency.value!==lastCurrency && !krw){f.rate.value="";}
+  lastCurrency=f.currency.value;
+  f.rate.disabled=krw;if(krw)f.rate.value="1";
+  const d={};for(const k of ["goods","rate","qty","freight","insurance","duty","local"]){
+   if(f[k].validity.badInput)throw Error("숫자를 올바르게 입력하세요.");
+   if(f[k].value==="" && k==="qty"){d.qty=null;continue;}
+   d[k]=Number(f[k].value||0);
+   if(!Number.isFinite(d[k])||d[k]<0)throw Error("0 이상의 유효한 금액을 입력하세요.");
+  }
+  if(d.goods<=0)throw Error("물품대를 입력해 주세요.");
+  if(d.rate<=0)throw Error("환율을 입력해 주세요.");
+  if(f.duty.value==="")throw Error("적용 관세율을 입력해 주세요. 무관세는 0을 입력합니다.");
+  if(d.qty!==null && (d.qty<=0||!Number.isInteger(d.qty)))throw Error("수량은 1 이상의 정수로 입력하세요.");
+  let r=calc(d);
+  if(Object.values(r).some(v=>v!==null&&!Number.isFinite(v)))throw Error("입력 값의 범위가 너무 큽니다.");
+  status.hidden=true;
+  outputs.forEach(e=>{e.textContent=won(r[e.dataset.simpleOut]);});
+ }catch(e){status.textContent=e.message;status.hidden=false;outputs.forEach(o=>o.textContent="—");}
+}
+function reset(){
+ f.currency.value="USD";lastCurrency="USD";f.goods.value="";f.rate.value="";f.qty.value="1";f.freight.value="0";f.insurance.value="0";f.duty.value="";f.local.value="0";show();
+}
+function demo(){
+ reset();f.goods.value="10000";f.rate.value="1400";f.qty.value="10";f.freight.value="600000";f.insurance.value="50000";f.duty.value="8";f.local.value="400000";show();
+ status.textContent="가상의 예시 값입니다. 실제 견적과 환율·관세율로 변경하세요.";status.hidden=false;
+}
+root.addEventListener("input",e=>{if(e.target.matches("[data-s]"))show();});
+root.addEventListener("change",e=>{if(e.target.matches("[data-s]"))show();});
+root.querySelector("[data-simple-demo]").addEventListener("click",demo);
+root.querySelector("[data-simple-reset]").addEventListener("click",reset);
+show();
+})();
+</script></body></html>
