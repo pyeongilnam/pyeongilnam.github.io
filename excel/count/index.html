@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COUNT 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전</title>
+<meta name="description" content="엑셀 COUNT 함수: 범위에서 숫자가 들어 있는 셀 개수를 셉니다. 구문 =COUNT(value1, [value2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
+<link rel="canonical" href="https://pyeongilnam.github.io/excel/count/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COUNT 함수 사용법 - 구문·예제·실무 활용 | 엑셀 함수 백과사전">
+<meta property="og:description" content="엑셀 COUNT 함수: 범위에서 숫자가 들어 있는 셀 개수를 셉니다. 구문 =COUNT(value1, [value2], ...) 예제와 계산 결과, 실무 활용 사례를 정리했습니다.">
+<meta property="og:url" content="https://pyeongilnam.github.io/excel/count/">
+<meta name="robots" content="index,follow">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#000}
+.wrap{max-width:1060px;margin:0 auto}
+.head{background:#0f2a43;border-radius:14px;padding:22px;margin-bottom:18px}
+.head h1{color:#fff;margin:0 0 6px;font-size:24px}
+.head p{color:#c8dbe2;margin:0;font-size:14px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);line-height:1.8}
+h2{font-size:18px;margin:22px 0 8px}
+h2:first-child{margin-top:0}
+code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+pre{background:#f1f5f9;border-radius:10px;padding:14px;overflow-x:auto}
+pre code{background:none;padding:0}
+a{color:#0f766e}
+.badge{display:inline-block;background:#ccfbf1;border:1px solid #0f766e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fn{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;color:#000;text-decoration:none}
+.fn strong{font-size:17px}
+.fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
+button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
+.empty{display:none;text-align:center;padding:32px 16px;color:#333}
+@media(max-width:640px){.controls{grid-template-columns:1fr}}
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+</head>
+<body>
+<div class="wrap">
+<div style="margin-bottom:12px"><a href="../" style="font-weight:700;text-decoration:none">← 엑셀 함수 백과사전</a></div>
+<header class="head"><h1>COUNT 함수</h1><p>범위에서 숫자가 들어 있는 셀 개수를 셉니다.</p></header>
+<main class="card">
+<p><span class="badge">수학/통계</span><span class="badge">초급</span><span class="badge">모든 버전</span></p>
+<h2>함수 구문</h2>
+<pre><code id="syntax">=COUNT(value1, [value2], ...)</code></pre>
+<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('syntax').textContent);this.textContent='복사됨'">수식 복사</button>
+<h2>인수 설명</h2>
+<p>value1: 셀 범위 또는 값, value2 이후: 추가 범위·값</p>
+<h2>사용 예제</h2>
+<p>예제 데이터: A1=10, A2=20, A3=&quot;휴가&quot;</p>
+<pre><code id="example">=COUNT(A1:A3)</code></pre>
+<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('example').textContent);this.textContent='복사됨'">예제 수식 복사</button>
+<p>계산 결과: <strong>2</strong></p>
+<h2>실무 활용 사례</h2>
+<p>인사: 급여가 입력된 직원 수 확인</p>
+<h2>자주 발생하는 오류·주의사항</h2>
+<p>날짜도 숫자로 셉니다. 텍스트 숫자는 세지 않습니다.</p>
+<h2>지원 엑셀 버전</h2>
+<p>모든 버전</p>
+<h2>관련 함수</h2>
+<p><a href="../counta/">COUNTA</a> · <a href="../countif/">COUNTIF</a></p>
+
+</main>
+</div>
+</body>
+</html>
