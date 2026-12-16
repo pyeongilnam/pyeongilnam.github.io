@@ -1,0 +1,618 @@
+[
+  {
+    "name": "SUM",
+    "slug": "sum",
+    "category": "수학/통계",
+    "level": "초급",
+    "desc": "숫자들의 합계를 구합니다.",
+    "syntax": "=SUM(number1, [number2], ...)",
+    "args": "number1: 합산할 첫 숫자·셀·범위, number2 이후: 추가로 합산할 값",
+    "example": "=SUM(A1:A3)",
+    "exampleData": "A1=10, A2=20, A3=30",
+    "result": "60",
+    "useCase": "회계: 월별 매출 합계 계산",
+    "errors": "텍스트와 빈 셀은 무시됩니다. 숫자가 텍스트로 저장되면 합산되지 않을 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "SUMIF",
+      "SUMIFS",
+      "AVERAGE"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "AVERAGE",
+    "slug": "average",
+    "category": "수학/통계",
+    "level": "초급",
+    "desc": "숫자들의 평균을 구합니다.",
+    "syntax": "=AVERAGE(number1, [number2], ...)",
+    "args": "number1: 평균을 구할 첫 숫자·범위, number2 이후: 추가 값",
+    "example": "=AVERAGE(A1:A3)",
+    "exampleData": "A1=10, A2=20, A3=30",
+    "result": "20",
+    "useCase": "영업: 담당자별 평균 매출 계산",
+    "errors": "빈 셀과 텍스트는 제외되지만 0은 포함됩니다.",
+    "version": "모든 버전",
+    "related": [
+      "SUM",
+      "COUNT"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "COUNT",
+    "slug": "count",
+    "category": "수학/통계",
+    "level": "초급",
+    "desc": "범위에서 숫자가 들어 있는 셀 개수를 셉니다.",
+    "syntax": "=COUNT(value1, [value2], ...)",
+    "args": "value1: 셀 범위 또는 값, value2 이후: 추가 범위·값",
+    "example": "=COUNT(A1:A3)",
+    "exampleData": "A1=10, A2=20, A3=\"휴가\"",
+    "result": "2",
+    "useCase": "인사: 급여가 입력된 직원 수 확인",
+    "errors": "날짜도 숫자로 셉니다. 텍스트 숫자는 세지 않습니다.",
+    "version": "모든 버전",
+    "related": [
+      "COUNTA",
+      "COUNTIF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "COUNTA",
+    "slug": "counta",
+    "category": "수학/통계",
+    "level": "초급",
+    "desc": "범위에서 비어 있지 않은 셀 개수를 셉니다.",
+    "syntax": "=COUNTA(value1, [value2], ...)",
+    "args": "value1: 셀 범위 또는 값, value2 이후: 추가 범위·값",
+    "example": "=COUNTA(A1:A3)",
+    "exampleData": "A1=10, A2=20, A3=\"휴가\"",
+    "result": "3",
+    "useCase": "인사: 응답이 입력된 설문 항목 수 확인",
+    "errors": "공백 문자나 수식 결과 \"\"도 비어 있지 않은 것으로 셀 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "COUNT",
+      "COUNTIF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "COUNTIF",
+    "slug": "countif",
+    "category": "수학/통계",
+    "level": "초급",
+    "desc": "조건을 만족하는 셀 개수를 셉니다.",
+    "syntax": "=COUNTIF(range, criteria)",
+    "args": "range: 검사할 범위, criteria: 숫자·텍스트·조건식",
+    "example": "=COUNTIF(A1:A3,\">=80\")",
+    "exampleData": "A1=80, A2=90, A3=70",
+    "result": "2",
+    "useCase": "영업: 목표 80 이상 달성 건수 계산",
+    "errors": "텍스트 조건은 큰따옴표로 감싸야 합니다.",
+    "version": "모든 버전",
+    "related": [
+      "COUNTIFS",
+      "SUMIF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "COUNTIFS",
+    "slug": "countifs",
+    "category": "수학/통계",
+    "level": "중급",
+    "desc": "여러 조건을 모두 만족하는 셀 개수를 셉니다.",
+    "syntax": "=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)",
+    "args": "criteria_range1: 첫 조건 범위, criteria1: 첫 조건, 이후 쌍으로 추가",
+    "example": "=COUNTIFS(A1:A3,\"영업\",B1:B3,\">=80\")",
+    "exampleData": "A열: 영업,영업,구매 / B열: 80,70,90",
+    "result": "1",
+    "useCase": "인사: 부서와 평가 등급 조건을 모두 만족하는 인원 수",
+    "errors": "모든 조건 범위의 행·열 크기가 같아야 합니다.",
+    "version": "Excel 2007 이상",
+    "related": [
+      "COUNTIF",
+      "SUMIFS"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "SUMIF",
+    "slug": "sumif",
+    "category": "수학/통계",
+    "level": "초급",
+    "desc": "조건을 만족하는 셀들의 합계를 구합니다.",
+    "syntax": "=SUMIF(range, criteria, [sum_range])",
+    "args": "range: 조건 검사 범위, criteria: 조건, sum_range: 실제 합산 범위(생략 시 range)",
+    "example": "=SUMIF(A1:A3,\"영업\",B1:B3)",
+    "exampleData": "A열: 영업,구매,영업 / B열: 100,50,200",
+    "result": "300",
+    "useCase": "회계: 특정 부서 비용 합계",
+    "errors": "sum_range 크기가 range와 달라도 시작 셀 기준으로 같은 크기가 적용됩니다.",
+    "version": "모든 버전",
+    "related": [
+      "SUMIFS",
+      "COUNTIF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "SUMIFS",
+    "slug": "sumifs",
+    "category": "수학/통계",
+    "level": "중급",
+    "desc": "여러 조건을 모두 만족하는 셀들의 합계를 구합니다.",
+    "syntax": "=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)",
+    "args": "sum_range: 합산 범위, criteria_range1: 첫 조건 범위, criteria1: 첫 조건, 이후 쌍으로 추가",
+    "example": "=SUMIFS(C1:C3,A1:A3,\"영업\",B1:B3,\">=80\")",
+    "exampleData": "A열: 영업,영업,구매 / B열: 80,70,90 / C열: 100,200,300",
+    "result": "100",
+    "useCase": "구매: 거래처와 기간 조건을 만족하는 발주 금액 합계",
+    "errors": "SUMIF와 인수 순서가 다릅니다. 합산 범위가 첫 번째입니다.",
+    "version": "Excel 2007 이상",
+    "related": [
+      "SUMIF",
+      "COUNTIFS"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "IF",
+    "slug": "if",
+    "category": "논리",
+    "level": "초급",
+    "desc": "조건이 참이면 한 값을, 거짓이면 다른 값을 반환합니다.",
+    "syntax": "=IF(logical_test, [value_if_true], [value_if_false])",
+    "args": "logical_test: 참/거짓 조건, value_if_true: 참일 때 값, value_if_false: 거짓일 때 값",
+    "example": "=IF(A1>=60,\"합격\",\"불합격\")",
+    "exampleData": "A1=75",
+    "result": "합격",
+    "useCase": "인사: 평가 점수에 따른 합격 여부 표시",
+    "errors": "중첩이 많아지면 IFS가 읽기 쉽습니다.",
+    "version": "모든 버전",
+    "related": [
+      "IFS",
+      "AND",
+      "OR"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "IFS",
+    "slug": "ifs",
+    "category": "논리",
+    "level": "중급",
+    "desc": "여러 조건을 순서대로 검사해 처음 참인 조건의 값을 반환합니다.",
+    "syntax": "=IFS(logical_test1, value_if_true1, [logical_test2, value_if_true2], ...)",
+    "args": "logical_test1: 첫 조건, value_if_true1: 첫 조건이 참일 때 값, 이후 쌍으로 추가",
+    "example": "=IFS(A1>=90,\"A\",A1>=80,\"B\",TRUE,\"C\")",
+    "exampleData": "A1=85",
+    "result": "B",
+    "useCase": "인사: 점수 구간별 등급 부여",
+    "errors": "어떤 조건도 참이 아니면 #N/A가 반환됩니다. 마지막에 TRUE 조건을 두면 기본값을 만들 수 있습니다.",
+    "version": "Excel 2019 / Microsoft 365 이상",
+    "related": [
+      "IF",
+      "IFERROR"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "IFERROR",
+    "slug": "iferror",
+    "category": "논리",
+    "level": "초급",
+    "desc": "수식이 오류이면 지정한 값을 반환합니다.",
+    "syntax": "=IFERROR(value, value_if_error)",
+    "args": "value: 검사할 수식·값, value_if_error: 오류일 때 반환할 값",
+    "example": "=IFERROR(10/0,0)",
+    "exampleData": "10을 0으로 나누는 수식",
+    "result": "0",
+    "useCase": "회계: 0으로 나누는 오류를 0으로 표시",
+    "errors": "모든 오류를 숨기므로 실제 데이터 오류까지 가려질 수 있습니다.",
+    "version": "Excel 2007 이상",
+    "related": [
+      "IF",
+      "IFS"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "AND",
+    "slug": "and",
+    "category": "논리",
+    "level": "초급",
+    "desc": "모든 조건이 참이면 TRUE를 반환합니다.",
+    "syntax": "=AND(logical1, [logical2], ...)",
+    "args": "logical1: 첫 조건, logical2 이후: 추가 조건",
+    "example": "=AND(A1>=60,B1>=60)",
+    "exampleData": "A1=75, B1=80",
+    "result": "TRUE",
+    "useCase": "구매: 가격과 납기 조건을 모두 만족하는지 검사",
+    "errors": "범위 안에 텍스트나 빈 셀이 있으면 무시될 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "OR",
+      "NOT",
+      "IF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "OR",
+    "slug": "or",
+    "category": "논리",
+    "level": "초급",
+    "desc": "조건 중 하나라도 참이면 TRUE를 반환합니다.",
+    "syntax": "=OR(logical1, [logical2], ...)",
+    "args": "logical1: 첫 조건, logical2 이후: 추가 조건",
+    "example": "=OR(A1>=90,B1>=90)",
+    "exampleData": "A1=75, B1=95",
+    "result": "TRUE",
+    "useCase": "영업: 매출 또는 신규 거래처 목표 중 하나 달성 여부",
+    "errors": "모든 조건이 거짓일 때만 FALSE입니다.",
+    "version": "모든 버전",
+    "related": [
+      "AND",
+      "NOT",
+      "IF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "NOT",
+    "slug": "not",
+    "category": "논리",
+    "level": "초급",
+    "desc": "논리값의 반대 값을 반환합니다.",
+    "syntax": "=NOT(logical)",
+    "args": "logical: TRUE 또는 FALSE로 평가되는 값·조건",
+    "example": "=NOT(A1=\"완료\")",
+    "exampleData": "A1=\"진행중\"",
+    "result": "TRUE",
+    "useCase": "물류: 완료 상태가 아닌 건만 표시",
+    "errors": "숫자 0은 FALSE, 0이 아닌 숫자는 TRUE로 취급됩니다.",
+    "version": "모든 버전",
+    "related": [
+      "AND",
+      "OR",
+      "IF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "VLOOKUP",
+    "slug": "vlookup",
+    "category": "찾기/참조",
+    "level": "중급",
+    "desc": "표의 첫 열에서 값을 찾아 같은 행의 다른 열 값을 반환합니다.",
+    "syntax": "=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])",
+    "args": "lookup_value: 찾을 값, table_array: 표 범위, col_index_num: 반환할 열 번호, range_lookup: FALSE면 정확히 일치",
+    "example": "=VLOOKUP(\"B\",A1:B3,2,FALSE)",
+    "exampleData": "A열: A,B,C / B열: 100,200,300",
+    "result": "200",
+    "useCase": "구매: 품목 코드로 단가 조회",
+    "errors": "찾을 값은 표의 첫 열에 있어야 합니다. 열이 삽입되면 col_index_num이 어긋날 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "XLOOKUP",
+      "INDEX",
+      "MATCH",
+      "HLOOKUP"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "HLOOKUP",
+    "slug": "hlookup",
+    "category": "찾기/참조",
+    "level": "중급",
+    "desc": "표의 첫 행에서 값을 찾아 같은 열의 다른 행 값을 반환합니다.",
+    "syntax": "=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])",
+    "args": "lookup_value: 찾을 값, table_array: 표 범위, row_index_num: 반환할 행 번호, range_lookup: FALSE면 정확히 일치",
+    "example": "=HLOOKUP(\"2월\",A1:C2,2,FALSE)",
+    "exampleData": "1행: 1월,2월,3월 / 2행: 100,200,300",
+    "result": "200",
+    "useCase": "회계: 월별 지표 표에서 특정 월 값 조회",
+    "errors": "찾을 값은 표의 첫 행에 있어야 합니다.",
+    "version": "모든 버전",
+    "related": [
+      "VLOOKUP",
+      "XLOOKUP",
+      "INDEX",
+      "MATCH"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "XLOOKUP",
+    "slug": "xlookup",
+    "category": "찾기/참조",
+    "level": "중급",
+    "desc": "범위에서 값을 찾아 대응하는 다른 범위의 값을 반환합니다.",
+    "syntax": "=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])",
+    "args": "lookup_value: 찾을 값, lookup_array: 찾을 범위, return_array: 반환 범위, if_not_found: 없을 때 값",
+    "example": "=XLOOKUP(\"B\",A1:A3,B1:B3,\"없음\")",
+    "exampleData": "A열: A,B,C / B열: 100,200,300",
+    "result": "200",
+    "useCase": "구매: 품목 코드로 단가 조회, 없으면 안내 표시",
+    "errors": "구버전 Excel에서는 사용할 수 없습니다. lookup_array와 return_array 크기가 같아야 합니다.",
+    "version": "Excel 2021 / Microsoft 365 이상",
+    "related": [
+      "VLOOKUP",
+      "INDEX",
+      "MATCH"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "INDEX",
+    "slug": "index",
+    "category": "찾기/참조",
+    "level": "중급",
+    "desc": "범위에서 지정한 행·열 위치의 값을 반환합니다.",
+    "syntax": "=INDEX(array, row_num, [column_num])",
+    "args": "array: 범위, row_num: 행 번호, column_num: 열 번호(필요 시)",
+    "example": "=INDEX(A1:B3,2,2)",
+    "exampleData": "A열: A,B,C / B열: 100,200,300",
+    "result": "200",
+    "useCase": "물류: 표에서 특정 행·열의 재고 수량 가져오기",
+    "errors": "범위를 벗어난 행·열 번호는 #REF! 오류가 됩니다.",
+    "version": "모든 버전",
+    "related": [
+      "MATCH",
+      "XLOOKUP",
+      "VLOOKUP"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "MATCH",
+    "slug": "match",
+    "category": "찾기/참조",
+    "level": "중급",
+    "desc": "범위에서 값의 상대 위치를 반환합니다.",
+    "syntax": "=MATCH(lookup_value, lookup_array, [match_type])",
+    "args": "lookup_value: 찾을 값, lookup_array: 한 행 또는 한 열 범위, match_type: 0이면 정확히 일치",
+    "example": "=MATCH(\"B\",A1:A3,0)",
+    "exampleData": "A열: A,B,C",
+    "result": "2",
+    "useCase": "영업: 거래처 목록에서 특정 거래처의 위치 찾기",
+    "errors": "match_type을 생략하면 1(근사 일치)이 되어 정렬되지 않은 데이터에서 잘못된 결과가 나올 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "INDEX",
+      "XLOOKUP",
+      "VLOOKUP"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "LEFT",
+    "slug": "left",
+    "category": "텍스트",
+    "level": "초급",
+    "desc": "텍스트 왼쪽부터 지정한 문자 수만큼 반환합니다.",
+    "syntax": "=LEFT(text, [num_chars])",
+    "args": "text: 원본 텍스트, num_chars: 가져올 문자 수(기본값 1)",
+    "example": "=LEFT(A1,3)",
+    "exampleData": "A1=\"ABC123\"",
+    "result": "ABC",
+    "useCase": "물류: 품목 코드 앞자리 분류 코드 추출",
+    "errors": "num_chars가 음수이면 #VALUE! 오류가 됩니다.",
+    "version": "모든 버전",
+    "related": [
+      "RIGHT",
+      "MID",
+      "LEN"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "RIGHT",
+    "slug": "right",
+    "category": "텍스트",
+    "level": "초급",
+    "desc": "텍스트 오른쪽부터 지정한 문자 수만큼 반환합니다.",
+    "syntax": "=RIGHT(text, [num_chars])",
+    "args": "text: 원본 텍스트, num_chars: 가져올 문자 수(기본값 1)",
+    "example": "=RIGHT(A1,3)",
+    "exampleData": "A1=\"ABC123\"",
+    "result": "123",
+    "useCase": "물류: 품목 코드 뒷자리 일련번호 추출",
+    "errors": "결과는 텍스트이므로 숫자로 계산하려면 VALUE 등으로 변환해야 할 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "LEFT",
+      "MID",
+      "LEN"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "MID",
+    "slug": "mid",
+    "category": "텍스트",
+    "level": "초급",
+    "desc": "텍스트의 지정 위치부터 지정한 문자 수만큼 반환합니다.",
+    "syntax": "=MID(text, start_num, num_chars)",
+    "args": "text: 원본 텍스트, start_num: 시작 위치(1부터), num_chars: 가져올 문자 수",
+    "example": "=MID(A1,2,3)",
+    "exampleData": "A1=\"ABC123\"",
+    "result": "BC1",
+    "useCase": "인사: 사원번호 중간 부서 코드 추출",
+    "errors": "start_num이 텍스트 길이보다 크면 빈 텍스트를 반환합니다.",
+    "version": "모든 버전",
+    "related": [
+      "LEFT",
+      "RIGHT",
+      "LEN"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "LEN",
+    "slug": "len",
+    "category": "텍스트",
+    "level": "초급",
+    "desc": "텍스트의 문자 수를 반환합니다.",
+    "syntax": "=LEN(text)",
+    "args": "text: 길이를 셀 텍스트·셀",
+    "example": "=LEN(A1)",
+    "exampleData": "A1=\"ABC123\"",
+    "result": "6",
+    "useCase": "인사: 입력 코드 자릿수 검사",
+    "errors": "공백도 문자로 셉니다.",
+    "version": "모든 버전",
+    "related": [
+      "LEFT",
+      "MID",
+      "TRIM"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "TRIM",
+    "slug": "trim",
+    "category": "텍스트",
+    "level": "초급",
+    "desc": "텍스트 앞뒤 공백을 제거하고 단어 사이 공백을 하나로 줄입니다.",
+    "syntax": "=TRIM(text)",
+    "args": "text: 정리할 텍스트·셀",
+    "example": "=TRIM(A1)",
+    "exampleData": "A1=\"  홍 길동  \"",
+    "result": "홍 길동",
+    "useCase": "영업: 거래처명 앞뒤 공백 정리",
+    "errors": "줄바꿈 문자 등 일부 공백은 제거되지 않을 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "LEN",
+      "CONCAT"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "CONCAT",
+    "slug": "concat",
+    "category": "텍스트",
+    "level": "초급",
+    "desc": "여러 텍스트와 범위를 하나의 텍스트로 합칩니다.",
+    "syntax": "=CONCAT(text1, [text2], ...)",
+    "args": "text1: 첫 텍스트·범위, text2 이후: 이어 붙일 텍스트·범위",
+    "example": "=CONCAT(A1,\"-\",B1)",
+    "exampleData": "A1=\"영업\", B1=\"1팀\"",
+    "result": "영업-1팀",
+    "useCase": "인사: 부서명과 팀명을 합쳐 표시",
+    "errors": "구분자를 자동으로 넣지 않습니다. 필요하면 \"-\"처럼 직접 넣어야 합니다.",
+    "version": "Excel 2019 / Microsoft 365 이상",
+    "related": [
+      "TEXT",
+      "TRIM"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "TEXT",
+    "slug": "text",
+    "category": "텍스트",
+    "level": "중급",
+    "desc": "숫자나 날짜를 지정한 서식의 텍스트로 변환합니다.",
+    "syntax": "=TEXT(value, format_text)",
+    "args": "value: 숫자·날짜 값, format_text: \"yyyy-mm-dd\" 같은 서식 코드",
+    "example": "=TEXT(A1,\"#,##0\")",
+    "exampleData": "A1=1234567",
+    "result": "1,234,567",
+    "useCase": "회계: 금액을 천 단위 구분 텍스트로 표시",
+    "errors": "결과는 텍스트라서 이후 숫자 계산에 직접 쓰기 어렵습니다.",
+    "version": "모든 버전",
+    "related": [
+      "CONCAT",
+      "ROUND"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "ROUND",
+    "slug": "round",
+    "category": "수학/통계",
+    "level": "초급",
+    "desc": "숫자를 지정한 자릿수로 반올림합니다.",
+    "syntax": "=ROUND(number, num_digits)",
+    "args": "number: 반올림할 숫자, num_digits: 소수점 자릿수(음수면 정수 자리)",
+    "example": "=ROUND(1234.567,2)",
+    "exampleData": "1234.567을 소수 둘째 자리까지 반올림",
+    "result": "1234.57",
+    "useCase": "회계: 금액 소수점 반올림",
+    "errors": "표시 서식 반올림과 달리 실제 저장값이 바뀝니다.",
+    "version": "모든 버전",
+    "related": [
+      "SUM",
+      "TEXT"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "TODAY",
+    "slug": "today",
+    "category": "날짜",
+    "level": "초급",
+    "desc": "오늘 날짜를 반환합니다.",
+    "syntax": "=TODAY()",
+    "args": "인수 없음",
+    "example": "=TODAY()",
+    "exampleData": "수식을 입력한 날 기준",
+    "result": "오늘 날짜",
+    "useCase": "물류: 오늘 날짜 기준 납기 D-day 계산",
+    "errors": "파일을 열거나 다시 계산할 때 날짜가 바뀝니다. 고정 날짜가 필요하면 값으로 붙여넣어야 합니다.",
+    "version": "모든 버전",
+    "related": [
+      "DATE",
+      "DATEDIF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "DATE",
+    "slug": "date",
+    "category": "날짜",
+    "level": "초급",
+    "desc": "연·월·일 숫자로 날짜 값을 만듭니다.",
+    "syntax": "=DATE(year, month, day)",
+    "args": "year: 연도, month: 월, day: 일",
+    "example": "=DATE(2026,12,16)",
+    "exampleData": "2026년 12월 16일",
+    "result": "2026-12-16",
+    "useCase": "인사: 연·월·일이 분리된 입사일 합치기",
+    "errors": "월이나 일이 범위를 넘으면 다음 달·연도로 자동 조정됩니다.",
+    "version": "모든 버전",
+    "related": [
+      "TODAY",
+      "DATEDIF"
+    ],
+    "msLink": ""
+  },
+  {
+    "name": "DATEDIF",
+    "slug": "datedif",
+    "category": "날짜",
+    "level": "중급",
+    "desc": "두 날짜 사이의 연·월·일 차이를 구합니다.",
+    "syntax": "=DATEDIF(start_date, end_date, unit)",
+    "args": "start_date: 시작일, end_date: 종료일, unit: \"Y\" 연, \"M\" 월, \"D\" 일 등",
+    "example": "=DATEDIF(DATE(2026,1,1),DATE(2026,12,16),\"D\")",
+    "exampleData": "2026-01-01부터 2026-12-16까지",
+    "result": "349",
+    "useCase": "인사: 입사일부터 오늘까지 근속 일수 계산",
+    "errors": "start_date가 end_date보다 늦으면 #NUM! 오류가 됩니다. 함수 마법사 목록에 없을 수 있습니다.",
+    "version": "모든 버전",
+    "related": [
+      "DATE",
+      "TODAY"
+    ],
+    "msLink": ""
+  }
+]
