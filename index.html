@@ -36,7 +36,7 @@ label.block{display:block;margin-bottom:14px}
 .note{font-size:12px;color:#888;margin-top:14px;line-height:1.6}
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}}
 </style>
-</head>
+<style>.tool-desc{margin-top:22px;text-align:left;line-height:1.8;font-size:14px}.tool-desc h2{font-size:18px;margin:0 0 8px}.tool-desc h3{font-size:15px;margin:16px 0 6px}.tool-desc p{margin:6px 0}.tool-desc ul{margin:6px 0;padding-left:20px}</style></head>
 <body>
 <div class="wrap">
 <h1>업무 계산기</h1>
@@ -63,7 +63,7 @@ label.block{display:block;margin-bottom:14px}
 <label>수량<input id="cQ" type="number" min="0" step="1" value="100"></label>
 </div>
 <div class="result" id="cbmResult"></div>
-<div class="note">CBM = 가로 × 세로 × 높이 ÷ 1,000,000 (cm 기준). 컨테이너 용적: 20FT 33CBM · 40FT 67CBM · 40HQ 76CBM. 실제 적재 개수는 배치에 따라 달라질 수 있어요.</div>
+<div class="note">CBM = 가로 × 세로 × 높이 ÷ 1,000,000 (cm 기준). 컨테이너 용적: 20FT 33CBM · 40FT 67CBM · 40HQ 76CBM. 실제 적재 개수는 배치에 따라 달라질 수 있어요.</div><div class="tool-desc"><h2>CBM이란?</h2><p>CBM(Cubic Meter)은 화물의 부피를 나타내는 단위로, 해상 운임과 컨테이너 적재량을 계산할 때 씁니다.</p><h3>계산법</h3><p>가로(cm) × 세로(cm) × 높이(cm) ÷ 1,000,000 = CBM</p><h3>예시</h3><p>60×40×40cm 박스 100개는 1개 0.096CBM, 전체 9.6CBM입니다. 20FT 컨테이너(약 33CBM)에는 약 343개까지 들어갑니다.</p><h3>자주 묻는 질문</h3><ul><li>부피무게는 항공 운임 기준(가로×세로×높이÷5,000)으로 계산합니다.</li><li>실제 적재 개수는 박스 배치와 적재율에 따라 달라질 수 있습니다.</li></ul></div>
 </div>
 
 <div id="panelTz" style="display:none">
@@ -86,7 +86,7 @@ label.block{display:block;margin-bottom:14px}
 </optgroup>
 </select></label>
 <div class="result center" id="tzResult"></div>
-<div class="note">서머타임(DST)이 적용되는 나라는 날짜에 따라 시차가 달라지며, 자동으로 반영됩니다.</div>
+<div class="note">서머타임(DST)이 적용되는 나라는 날짜에 따라 시차가 달라지며, 자동으로 반영됩니다.</div><div class="tool-desc"><h2>시차 계산기 사용법</h2><p>한국 날짜와 시간을 입력하고 나라를 선택하면 현지 시간이 오전/오후 표기로 나옵니다.</p><h3>예시</h3><p>한국 오후 3시는 뉴욕 오전 1시(표준시 기준), 런던 오전 6시, 도쿄 오후 3시입니다.</p><h3>서머타임 주의</h3><p>미국과 유럽은 서머타임 기간에 시차가 1시간 달라집니다. 이 계산기는 날짜에 따라 자동 반영합니다.</p></div>
 </div>
 <div id="panelInc" style="display:none"><style>
 .inc2020{--ink:#14293c;--muted:#52687b;--line:#dae4eb;--seller:#176b59;--buyer:#94501d;--conditional:#785b00;--none:#52687b;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;max-width:1060px;margin:20px auto;padding:0;line-height:1.6;box-sizing:border-box;font-size:15px;text-align:left}
