@@ -36,9 +36,19 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;bac
 .fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
 button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
 .empty{display:none;text-align:center;padding:32px 16px;color:#333}
+details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+.sheetwrap{overflow-x:auto;margin:12px 0}
+table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
+table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
+table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{font-size:16px}
 @media(max-width:640px){.controls{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+<script>var TSV={};</script>
 </head>
 <body>
 <div class="wrap">
@@ -48,14 +58,34 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 <p><span class="badge">논리</span><span class="badge">중급</span><span class="badge">Excel 2019 / Microsoft 365 이상</span></p>
 <h2>함수 구문</h2>
 <pre><code id="syntax">=IFS(logical_test1, value_if_true1, [logical_test2, value_if_true2], ...)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('syntax').textContent);this.textContent='복사됨'">수식 복사</button>
+<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
 <h2>인수 설명</h2>
 <p>logical_test1: 첫 조건, value_if_true1: 첫 조건이 참일 때 값, 이후 쌍으로 추가</p>
-<h2>사용 예제</h2>
-<p>예제 데이터: A1=85</p>
-<pre><code id="example">=IFS(A1&gt;=90,&quot;A&quot;,A1&gt;=80,&quot;B&quot;,TRUE,&quot;C&quot;)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('example').textContent);this.textContent='복사됨'">예제 수식 복사</button>
-<p>계산 결과: <strong>B</strong></p>
+<h2>예제</h2><details open>
+<summary>기본 예제 — 점수 구간별 등급</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>이름</td><td>점수</td></tr><tr><td class="rownum">2</td><td>이서연</td><td>85</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="basic-formula">=IFS(B2&gt;=90,&quot;A&quot;,B2&gt;=80,&quot;B&quot;,TRUE,&quot;C&quot;)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>B</strong></p>
+<p>85점은 90 미만, 80 이상이므로 B등급입니다.</p>
+<script>TSV['basic']="이름\t점수\n이서연\t85";</script>
+</details><details>
+<summary>실무 예제 · 인사 — 근무평가 등급 산정</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>이름</td><td>평가점수</td></tr><tr><td class="rownum">2</td><td>박준호</td><td>93</td></tr><tr><td class="rownum">3</td><td>최지우</td><td>78</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="practical-formula">=IFS(B2&gt;=90,&quot;우수&quot;,B2&gt;=80,&quot;양호&quot;,B2&gt;=70,&quot;보통&quot;,TRUE,&quot;개선 필요&quot;)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>우수</strong></p>
+<p>93점은 90 이상이므로 &#x27;우수&#x27; 등급입니다.</p>
+<script>TSV['practical']="이름\t평가점수\n박준호\t93\n최지우\t78";</script>
+</details>
 <h2>실무 활용 사례</h2>
 <p>인사: 점수 구간별 등급 부여</p>
 <h2>자주 발생하는 오류·주의사항</h2>
@@ -67,5 +97,10 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 
 </main>
 </div>
+<script>
+function copyText(text,btn){
+ navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+}
+</script>
 </body>
 </html>
