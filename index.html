@@ -40,6 +40,51 @@ label.block{display:block;margin-bottom:14px}
 <body>
 <div class="wrap">
 <div class="site-head" style="background:#0f2a43;border-radius:14px;padding:22px;margin-bottom:18px"><h1 style="color:#fff;margin:0 0 6px;text-align:left">업무 계산기</h1><div style="color:#c8dbe2;font-size:14px">무역·업무에 필요한 계산기와 도구를 무료로 씁니다.</div></div>
+<section aria-label="해외 거래처 영업 현황" style="background:#fff;border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)">
+<h2 style="font-size:16px;margin:0 0 4px;color:#000">해외 거래처 영업 현황</h2>
+<div style="font-size:12px;color:#555;margin-bottom:12px">현지 시간 기준 · 공휴일은 나라 전체 공휴일 기준 · 영업시간 오전 9시~오후 6시</div>
+<div id="bizRows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"></div>
+</section>
+<script>
+(function(){
+const cities=[
+ {name:'미국 뉴욕',tz:'America/New_York',cc:'US'},
+ {name:'중국 상하이',tz:'Asia/Shanghai',cc:'CN'},
+ {name:'일본 도쿄',tz:'Asia/Tokyo',cc:'JP'},
+ {name:'베트남 호치민',tz:'Asia/Ho_Chi_Minh',cc:'VN'},
+ {name:'독일 베를린',tz:'Europe/Berlin',cc:'DE'},
+ {name:'영국 런던',tz:'Europe/London',cc:'GB'}
+];
+async function holidays(cc,year){
+ try{const r=await fetch('https://date.nager.at/api/v3/PublicHolidays/'+year+'/'+cc);if(!r.ok)return[];return await r.json();}catch(e){return[];}
+}
+async function render(){
+ const box=document.getElementById('bizRows');if(!box)return;box.innerHTML='';
+ for(const c of cities){
+  const now=new Date();
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:c.tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'}).formatToParts(now);
+  const get=t=>parts.find(p=>p.type===t).value;
+  const dateStr=get('year')+'-'+get('month')+'-'+get('day');
+  const hour=parseInt(get('hour'))%24;
+  const wd=get('weekday');
+  const hs=await holidays(c.cc,parseInt(get('year')));
+  const hol=hs.find(h=>h.date===dateStr);
+  let status,color;
+  if(hol){status='공휴일 · '+hol.localName;color='#b45309';}
+  else if(wd==='Sat'||wd==='Sun'){status='주말 휴무';color='#b45309';}
+  else if(hour>=9&&hour<18){status='영업 중';color='#0f766e';}
+  else if(hour<9){status='영업 전';color='#555';}
+  else{status='영업 종료';color='#555';}
+  const timeStr=new Intl.DateTimeFormat('ko-KR',{timeZone:c.tz,hour:'numeric',minute:'2-digit',hour12:true}).format(now);
+  const div=document.createElement('div');
+  div.style.cssText='border:1px solid #e5e7eb;border-radius:12px;padding:12px;color:#000';
+  div.innerHTML='<div style="font-weight:700;font-size:14px">'+c.name+'</div><div style="font-size:14px;margin:4px 0">'+timeStr+'</div><div style="font-weight:700;font-size:13px;color:'+color+'">'+status+'</div>';
+  box.appendChild(div);
+ }
+}
+render();setInterval(render,60000);
+})();
+</script>
 <div class="pick">도구를 선택하세요 (6개)</div>
 <div class="tabs">
 <button id="tabCbm" class="on"><div class="t">CBM 계산기</div><div class="d">박스 부피·컨테이너 적재</div></button>
