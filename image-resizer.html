@@ -77,8 +77,8 @@
         <p class="ir-label">원본 대비 크기</p><div class="ir-presets"><button type="button" data-ir-pct="25">25%</button><button type="button" data-ir-pct="50">50%</button><button type="button" data-ir-pct="75">75%</button><button type="button" data-ir-pct="100">100%</button></div>
         <div class="ir-field"><label class="ir-label" for="ir26-format">저장 형식</label><select id="ir26-format" data-ir-format><option value="image/jpeg">JPG (JPEG)</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
         <div class="ir-field"><div class="ir-row"><label class="ir-label" for="ir26-quality">화질 (용량 압축)</label><strong data-ir-quality-label>85%</strong></div><input type="range" min="10" max="100" step="1" value="85" id="ir26-quality" data-ir-quality><p class="ir-hint" data-ir-quality-hint>화질을 낮추면 파일 크기가 작아질 수 있습니다.</p></div>
-        <div class="ir-settings-actions"><button type="button" class="ir-primary" data-ir-convert>이미지 변환</button><button type="button" data-ir-download disabled>변환 이미지 다운로드</button></div>
-        <div class="ir-mini-result" data-ir-estimate hidden></div><div class="ir-mini-result" data-ir-summary hidden></div>
+        <div class="ir-mini-result" data-ir-estimate>사진을 올리면 원본 크기와 압축 후 예상 크기가 여기에 표시됩니다.</div><div class="ir-settings-actions"><button type="button" class="ir-primary" data-ir-convert>이미지 변환</button><button type="button" data-ir-download disabled>변환 이미지 다운로드</button></div>
+        <div class="ir-mini-result" data-ir-summary hidden></div>
       </div>
     </div>
     <p class="ir-footer">파일은 이 도구에서 서버로 업로드되지 않으며 브라우저 내부에서 변환합니다. JPG는 투명 영역을 흰색으로 채우고 PNG는 무손실 형식입니다. 출력 한도는 한 변 8,192px 및 총 3,200만 픽셀입니다. 화질·형식에 따라 파일 용량이 줄지 않을 수도 있습니다. 색상·메타데이터는 원본과 다를 수 있습니다.</p>
@@ -97,7 +97,7 @@ let source=null, result=null, sourceURL=null, outputURL=null, loadVersion=0, ren
 function sizeText(n){if(n<1024)return n+" B";if(n<1024*1024)return (n/1024).toFixed(1)+" KB";return (n/(1024*1024)).toFixed(2)+" MB";}
 function dimensions(w,h){return w.toLocaleString("ko-KR")+" × "+h.toLocaleString("ko-KR")+" px";}
 function message(text,success=false){el.status.textContent=text;el.status.hidden=!text;el.status.classList.toggle("ir-ok",success);}
-function invalidate(clearStatus=true){renderVersion++;result=null;if(outputURL){URL.revokeObjectURL(outputURL);outputURL=null;}el.result.removeAttribute("src");el.result.hidden=true;el.empty.hidden=false;el.after.textContent="변경 전";el.summary.hidden=true;el.download.disabled=true;el.convert.disabled=!source;el.convert.textContent="이미지 변환";if(clearStatus)message("");if(source)scheduleEstimate();else el.estimate.hidden=true;}
+function invalidate(clearStatus=true){renderVersion++;result=null;if(outputURL){URL.revokeObjectURL(outputURL);outputURL=null;}el.result.removeAttribute("src");el.result.hidden=true;el.empty.hidden=false;el.after.textContent="변경 전";el.summary.hidden=true;el.download.disabled=true;el.convert.disabled=!source;el.convert.textContent="이미지 변환";if(clearStatus)message("");if(source)scheduleEstimate();else{el.estimate.hidden=false;el.estimate.textContent="사진을 올리면 원본 크기와 압축 후 예상 크기가 여기에 표시됩니다.";}}
 function clear(){loadVersion++;source=null;if(sourceURL){URL.revokeObjectURL(sourceURL);sourceURL=null;}el.original.removeAttribute("src");el.file.value="";el.work.hidden=true;el.fileline.hidden=true;el.drop.hidden=false;invalidate();el.width.value="";el.height.value="";el.lock.checked=true;}
 function outputLimit(w,h){return Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w<=MAX_SIDE&&h<=MAX_SIDE&&w*h<=MAX_PIXELS;}
 function scaledToFit(w,h,pct){const factor=Math.min(pct/100,MAX_SIDE/w,MAX_SIDE/h,Math.sqrt(MAX_PIXELS/(w*h)));return [Math.max(1,Math.floor(w*factor)),Math.max(1,Math.floor(h*factor))];}
@@ -145,7 +145,7 @@ async function loadFile(file){
 }
 let estimateTimer=null;
 async function estimate(){
- if(!source){el.estimate.hidden=true;return;}
+ if(!source){return;}
  const w=Number(el.width.value),h=Number(el.height.value),mime=el.format.value,quality=Number(el.quality.value)/100;
  if(!outputLimit(w,h)){el.estimate.hidden=true;return;}
  const src=source;
