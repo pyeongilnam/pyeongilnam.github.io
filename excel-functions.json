@@ -156,7 +156,8 @@
   "version": "모든 버전",
   "related": [
    "COUNTA",
-   "COUNTIF"
+   "COUNTIF",
+   "COUNTBLANK"
   ],
   "msLink": "",
   "basicExample": {
@@ -226,7 +227,8 @@
   "version": "모든 버전",
   "related": [
    "COUNT",
-   "COUNTIF"
+   "COUNTIF",
+   "COUNTBLANK"
   ],
   "msLink": "",
   "basicExample": {
@@ -278,6 +280,80 @@
    "formula": "=COUNTA(B2:B5)",
    "result": "3",
    "explanation": "빈 셀을 제외하고 응답이 있는 사람은 3명입니다."
+  }
+ },
+ {
+  "name": "COUNTBLANK",
+  "slug": "countblank",
+  "category": "수학/통계",
+  "level": "초급",
+  "desc": "범위에서 비어 있는 셀 개수를 셉니다.",
+  "syntax": "=COUNTBLANK(range)",
+  "args": "range: 빈 셀 개수를 셀 범위",
+  "example": "=COUNTBLANK(A2:A5)",
+  "exampleData": "A2=사과, A3=빈 셀, A4=바나나, A5=빈 셀",
+  "result": "2",
+  "useCase": "구매: 견적 회신이 오지 않은 거래처 수 확인",
+  "errors": "수식 결과가 빈 문자열(\"\")인 셀도 빈 셀로 셉니다. 공백 문자나 0이 들어 있는 셀은 세지 않습니다.",
+  "version": "모든 버전",
+  "related": [
+   "COUNT",
+   "COUNTA",
+   "COUNTIF"
+  ],
+  "msLink": "",
+  "basicExample": {
+   "title": "기본 예제",
+   "scenario": "비어 있는 셀 개수",
+   "table": [
+    [
+     "값"
+    ],
+    [
+     "사과"
+    ],
+    [
+     ""
+    ],
+    [
+     "바나나"
+    ],
+    [
+     ""
+    ]
+   ],
+   "formula": "=COUNTBLANK(A2:A5)",
+   "result": "2",
+   "explanation": "사과와 바나나가 들어 있는 셀을 빼고, 비어 있는 셀 2개를 셉니다."
+  },
+  "practicalExample": {
+   "title": "실무 예제 · 구매",
+   "scenario": "견적 회신이 오지 않은 거래처 수 확인",
+   "table": [
+    [
+     "거래처",
+     "회신일"
+    ],
+    [
+     "대한상사",
+     "2026-12-10"
+    ],
+    [
+     "한빛무역",
+     ""
+    ],
+    [
+     "동양물산",
+     "2026-12-12"
+    ],
+    [
+     "서해산업",
+     ""
+    ]
+   ],
+   "formula": "=COUNTBLANK(B2:B5)",
+   "result": "2",
+   "explanation": "회신일이 비어 있는 거래처가 2곳이라, 아직 회신이 오지 않은 곳이 2곳입니다."
   }
  },
  {
