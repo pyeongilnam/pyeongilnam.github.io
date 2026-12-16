@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="umjsRrugqtABdY4TFGUS8n5EJqEDCqKBS7aEXzh53m8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엑셀 함수 백과사전 - 실무 함수 30개 사용법·예제 | Excel Function Encyclopedia</title>
+<meta name="description" content="SUM, VLOOKUP, XLOOKUP, SUMIFS 등 실무에서 자주 쓰는 엑셀 함수 30개의 구문, 예제, 계산 결과, 활용 사례를 정리했습니다.">
+<link rel="canonical" href="https://pyeongilnam.github.io/excel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="엑셀 함수 백과사전 - 실무 함수 30개 사용법·예제 | Excel Function Encyclopedia">
+<meta property="og:description" content="SUM, VLOOKUP, XLOOKUP, SUMIFS 등 실무에서 자주 쓰는 엑셀 함수 30개의 구문, 예제, 계산 결과, 활용 사례를 정리했습니다.">
+<meta property="og:url" content="https://pyeongilnam.github.io/excel/">
+<meta name="robots" content="index,follow">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f4f6f8;margin:0;padding:24px 16px;color:#000}
+.wrap{max-width:1060px;margin:0 auto}
+.head{background:#0f2a43;border-radius:14px;padding:22px;margin-bottom:18px}
+.head h1{color:#fff;margin:0 0 6px;font-size:24px}
+.head p{color:#c8dbe2;margin:0;font-size:14px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);line-height:1.8}
+h2{font-size:18px;margin:22px 0 8px}
+h2:first-child{margin-top:0}
+code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+pre{background:#f1f5f9;border-radius:10px;padding:14px;overflow-x:auto}
+pre code{background:none;padding:0}
+a{color:#0f766e}
+.badge{display:inline-block;background:#ccfbf1;border:1px solid #0f766e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#000;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fn{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;color:#000;text-decoration:none}
+.fn strong{font-size:17px}
+.fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
+button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
+.empty{display:none;text-align:center;padding:32px 16px;color:#333}
+@media(max-width:640px){.controls{grid-template-columns:1fr}}
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+</head>
+<body>
+<div class="wrap">
+<div style="margin-bottom:12px"><a href="../" style="font-weight:700;text-decoration:none">← 업무 계산기 홈</a></div>
+<header class="head"><h1>엑셀 함수 백과사전</h1><p>구매·영업·회계·인사·물류 실무에서 자주 쓰는 함수 30개를 예제와 함께 정리했어요.</p></header>
+<section class="card"><h2>오늘의 추천 함수</h2><div id="todayFn">불러오는 중…</div></section>
+<section class="card">
+<div class="controls">
+<input id="q" type="search" placeholder="함수명 또는 사용 목적 검색 (예: 합계, 조회)">
+<select id="cat"><option value="">전체 카테고리</option><option value="날짜">날짜</option><option value="논리">논리</option><option value="수학/통계">수학/통계</option><option value="찾기/참조">찾기/참조</option><option value="텍스트">텍스트</option></select>
+<select id="level"><option value="">전체 난이도</option><option value="초급">초급</option><option value="중급">중급</option><option value="고급">고급</option></select>
+</div>
+</section>
+<main class="grid" id="grid">
+<a class="fn" href="sum/" data-search="sum 숫자들의 합계를 구합니다. 회계: 월별 매출 합계 계산 수학/통계" data-category="수학/통계" data-level="초급"><strong>SUM</strong> <span class="badge">수학/통계</span><span class="badge">초급</span><p>숫자들의 합계를 구합니다.</p></a>
+<a class="fn" href="average/" data-search="average 숫자들의 평균을 구합니다. 영업: 담당자별 평균 매출 계산 수학/통계" data-category="수학/통계" data-level="초급"><strong>AVERAGE</strong> <span class="badge">수학/통계</span><span class="badge">초급</span><p>숫자들의 평균을 구합니다.</p></a>
+<a class="fn" href="count/" data-search="count 범위에서 숫자가 들어 있는 셀 개수를 셉니다. 인사: 급여가 입력된 직원 수 확인 수학/통계" data-category="수학/통계" data-level="초급"><strong>COUNT</strong> <span class="badge">수학/통계</span><span class="badge">초급</span><p>범위에서 숫자가 들어 있는 셀 개수를 셉니다.</p></a>
+<a class="fn" href="counta/" data-search="counta 범위에서 비어 있지 않은 셀 개수를 셉니다. 인사: 응답이 입력된 설문 항목 수 확인 수학/통계" data-category="수학/통계" data-level="초급"><strong>COUNTA</strong> <span class="badge">수학/통계</span><span class="badge">초급</span><p>범위에서 비어 있지 않은 셀 개수를 셉니다.</p></a>
+<a class="fn" href="countif/" data-search="countif 조건을 만족하는 셀 개수를 셉니다. 영업: 목표 80 이상 달성 건수 계산 수학/통계" data-category="수학/통계" data-level="초급"><strong>COUNTIF</strong> <span class="badge">수학/통계</span><span class="badge">초급</span><p>조건을 만족하는 셀 개수를 셉니다.</p></a>
+<a class="fn" href="countifs/" data-search="countifs 여러 조건을 모두 만족하는 셀 개수를 셉니다. 인사: 부서와 평가 등급 조건을 모두 만족하는 인원 수 수학/통계" data-category="수학/통계" data-level="중급"><strong>COUNTIFS</strong> <span class="badge">수학/통계</span><span class="badge">중급</span><p>여러 조건을 모두 만족하는 셀 개수를 셉니다.</p></a>
+<a class="fn" href="sumif/" data-search="sumif 조건을 만족하는 셀들의 합계를 구합니다. 회계: 특정 부서 비용 합계 수학/통계" data-category="수학/통계" data-level="초급"><strong>SUMIF</strong> <span class="badge">수학/통계</span><span class="badge">초급</span><p>조건을 만족하는 셀들의 합계를 구합니다.</p></a>
+<a class="fn" href="sumifs/" data-search="sumifs 여러 조건을 모두 만족하는 셀들의 합계를 구합니다. 구매: 거래처와 기간 조건을 만족하는 발주 금액 합계 수학/통계" data-category="수학/통계" data-level="중급"><strong>SUMIFS</strong> <span class="badge">수학/통계</span><span class="badge">중급</span><p>여러 조건을 모두 만족하는 셀들의 합계를 구합니다.</p></a>
+<a class="fn" href="if/" data-search="if 조건이 참이면 한 값을, 거짓이면 다른 값을 반환합니다. 인사: 평가 점수에 따른 합격 여부 표시 논리" data-category="논리" data-level="초급"><strong>IF</strong> <span class="badge">논리</span><span class="badge">초급</span><p>조건이 참이면 한 값을, 거짓이면 다른 값을 반환합니다.</p></a>
+<a class="fn" href="ifs/" data-search="ifs 여러 조건을 순서대로 검사해 처음 참인 조건의 값을 반환합니다. 인사: 점수 구간별 등급 부여 논리" data-category="논리" data-level="중급"><strong>IFS</strong> <span class="badge">논리</span><span class="badge">중급</span><p>여러 조건을 순서대로 검사해 처음 참인 조건의 값을 반환합니다.</p></a>
+<a class="fn" href="iferror/" data-search="iferror 수식이 오류이면 지정한 값을 반환합니다. 회계: 0으로 나누는 오류를 0으로 표시 논리" data-category="논리" data-level="초급"><strong>IFERROR</strong> <span class="badge">논리</span><span class="badge">초급</span><p>수식이 오류이면 지정한 값을 반환합니다.</p></a>
+<a class="fn" href="and/" data-search="and 모든 조건이 참이면 true를 반환합니다. 구매: 가격과 납기 조건을 모두 만족하는지 검사 논리" data-category="논리" data-level="초급"><strong>AND</strong> <span class="badge">논리</span><span class="badge">초급</span><p>모든 조건이 참이면 TRUE를 반환합니다.</p></a>
+<a class="fn" href="or/" data-search="or 조건 중 하나라도 참이면 true를 반환합니다. 영업: 매출 또는 신규 거래처 목표 중 하나 달성 여부 논리" data-category="논리" data-level="초급"><strong>OR</strong> <span class="badge">논리</span><span class="badge">초급</span><p>조건 중 하나라도 참이면 TRUE를 반환합니다.</p></a>
+<a class="fn" href="not/" data-search="not 논리값의 반대 값을 반환합니다. 물류: 완료 상태가 아닌 건만 표시 논리" data-category="논리" data-level="초급"><strong>NOT</strong> <span class="badge">논리</span><span class="badge">초급</span><p>논리값의 반대 값을 반환합니다.</p></a>
+<a class="fn" href="vlookup/" data-search="vlookup 표의 첫 열에서 값을 찾아 같은 행의 다른 열 값을 반환합니다. 구매: 품목 코드로 단가 조회 찾기/참조" data-category="찾기/참조" data-level="중급"><strong>VLOOKUP</strong> <span class="badge">찾기/참조</span><span class="badge">중급</span><p>표의 첫 열에서 값을 찾아 같은 행의 다른 열 값을 반환합니다.</p></a>
+<a class="fn" href="hlookup/" data-search="hlookup 표의 첫 행에서 값을 찾아 같은 열의 다른 행 값을 반환합니다. 회계: 월별 지표 표에서 특정 월 값 조회 찾기/참조" data-category="찾기/참조" data-level="중급"><strong>HLOOKUP</strong> <span class="badge">찾기/참조</span><span class="badge">중급</span><p>표의 첫 행에서 값을 찾아 같은 열의 다른 행 값을 반환합니다.</p></a>
+<a class="fn" href="xlookup/" data-search="xlookup 범위에서 값을 찾아 대응하는 다른 범위의 값을 반환합니다. 구매: 품목 코드로 단가 조회, 없으면 안내 표시 찾기/참조" data-category="찾기/참조" data-level="중급"><strong>XLOOKUP</strong> <span class="badge">찾기/참조</span><span class="badge">중급</span><p>범위에서 값을 찾아 대응하는 다른 범위의 값을 반환합니다.</p></a>
+<a class="fn" href="index/" data-search="index 범위에서 지정한 행·열 위치의 값을 반환합니다. 물류: 표에서 특정 행·열의 재고 수량 가져오기 찾기/참조" data-category="찾기/참조" data-level="중급"><strong>INDEX</strong> <span class="badge">찾기/참조</span><span class="badge">중급</span><p>범위에서 지정한 행·열 위치의 값을 반환합니다.</p></a>
+<a class="fn" href="match/" data-search="match 범위에서 값의 상대 위치를 반환합니다. 영업: 거래처 목록에서 특정 거래처의 위치 찾기 찾기/참조" data-category="찾기/참조" data-level="중급"><strong>MATCH</strong> <span class="badge">찾기/참조</span><span class="badge">중급</span><p>범위에서 값의 상대 위치를 반환합니다.</p></a>
+<a class="fn" href="left/" data-search="left 텍스트 왼쪽부터 지정한 문자 수만큼 반환합니다. 물류: 품목 코드 앞자리 분류 코드 추출 텍스트" data-category="텍스트" data-level="초급"><strong>LEFT</strong> <span class="badge">텍스트</span><span class="badge">초급</span><p>텍스트 왼쪽부터 지정한 문자 수만큼 반환합니다.</p></a>
+<a class="fn" href="right/" data-search="right 텍스트 오른쪽부터 지정한 문자 수만큼 반환합니다. 물류: 품목 코드 뒷자리 일련번호 추출 텍스트" data-category="텍스트" data-level="초급"><strong>RIGHT</strong> <span class="badge">텍스트</span><span class="badge">초급</span><p>텍스트 오른쪽부터 지정한 문자 수만큼 반환합니다.</p></a>
+<a class="fn" href="mid/" data-search="mid 텍스트의 지정 위치부터 지정한 문자 수만큼 반환합니다. 인사: 사원번호 중간 부서 코드 추출 텍스트" data-category="텍스트" data-level="초급"><strong>MID</strong> <span class="badge">텍스트</span><span class="badge">초급</span><p>텍스트의 지정 위치부터 지정한 문자 수만큼 반환합니다.</p></a>
+<a class="fn" href="len/" data-search="len 텍스트의 문자 수를 반환합니다. 인사: 입력 코드 자릿수 검사 텍스트" data-category="텍스트" data-level="초급"><strong>LEN</strong> <span class="badge">텍스트</span><span class="badge">초급</span><p>텍스트의 문자 수를 반환합니다.</p></a>
+<a class="fn" href="trim/" data-search="trim 텍스트 앞뒤 공백을 제거하고 단어 사이 공백을 하나로 줄입니다. 영업: 거래처명 앞뒤 공백 정리 텍스트" data-category="텍스트" data-level="초급"><strong>TRIM</strong> <span class="badge">텍스트</span><span class="badge">초급</span><p>텍스트 앞뒤 공백을 제거하고 단어 사이 공백을 하나로 줄입니다.</p></a>
+<a class="fn" href="concat/" data-search="concat 여러 텍스트와 범위를 하나의 텍스트로 합칩니다. 인사: 부서명과 팀명을 합쳐 표시 텍스트" data-category="텍스트" data-level="초급"><strong>CONCAT</strong> <span class="badge">텍스트</span><span class="badge">초급</span><p>여러 텍스트와 범위를 하나의 텍스트로 합칩니다.</p></a>
+<a class="fn" href="text/" data-search="text 숫자나 날짜를 지정한 서식의 텍스트로 변환합니다. 회계: 금액을 천 단위 구분 텍스트로 표시 텍스트" data-category="텍스트" data-level="중급"><strong>TEXT</strong> <span class="badge">텍스트</span><span class="badge">중급</span><p>숫자나 날짜를 지정한 서식의 텍스트로 변환합니다.</p></a>
+<a class="fn" href="round/" data-search="round 숫자를 지정한 자릿수로 반올림합니다. 회계: 금액 소수점 반올림 수학/통계" data-category="수학/통계" data-level="초급"><strong>ROUND</strong> <span class="badge">수학/통계</span><span class="badge">초급</span><p>숫자를 지정한 자릿수로 반올림합니다.</p></a>
+<a class="fn" href="today/" data-search="today 오늘 날짜를 반환합니다. 물류: 오늘 날짜 기준 납기 d-day 계산 날짜" data-category="날짜" data-level="초급"><strong>TODAY</strong> <span class="badge">날짜</span><span class="badge">초급</span><p>오늘 날짜를 반환합니다.</p></a>
+<a class="fn" href="date/" data-search="date 연·월·일 숫자로 날짜 값을 만듭니다. 인사: 연·월·일이 분리된 입사일 합치기 날짜" data-category="날짜" data-level="초급"><strong>DATE</strong> <span class="badge">날짜</span><span class="badge">초급</span><p>연·월·일 숫자로 날짜 값을 만듭니다.</p></a>
+<a class="fn" href="datedif/" data-search="datedif 두 날짜 사이의 연·월·일 차이를 구합니다. 인사: 입사일부터 오늘까지 근속 일수 계산 날짜" data-category="날짜" data-level="중급"><strong>DATEDIF</strong> <span class="badge">날짜</span><span class="badge">중급</span><p>두 날짜 사이의 연·월·일 차이를 구합니다.</p></a>
+</main>
+<div class="card empty" id="empty">검색 결과가 없어요. 다른 함수명이나 목적어로 검색해 보세요.</div>
+</div>
+<script>
+const FUNCTIONS=[{"name": "SUM", "slug": "sum", "desc": "숫자들의 합계를 구합니다."}, {"name": "AVERAGE", "slug": "average", "desc": "숫자들의 평균을 구합니다."}, {"name": "COUNT", "slug": "count", "desc": "범위에서 숫자가 들어 있는 셀 개수를 셉니다."}, {"name": "COUNTA", "slug": "counta", "desc": "범위에서 비어 있지 않은 셀 개수를 셉니다."}, {"name": "COUNTIF", "slug": "countif", "desc": "조건을 만족하는 셀 개수를 셉니다."}, {"name": "COUNTIFS", "slug": "countifs", "desc": "여러 조건을 모두 만족하는 셀 개수를 셉니다."}, {"name": "SUMIF", "slug": "sumif", "desc": "조건을 만족하는 셀들의 합계를 구합니다."}, {"name": "SUMIFS", "slug": "sumifs", "desc": "여러 조건을 모두 만족하는 셀들의 합계를 구합니다."}, {"name": "IF", "slug": "if", "desc": "조건이 참이면 한 값을, 거짓이면 다른 값을 반환합니다."}, {"name": "IFS", "slug": "ifs", "desc": "여러 조건을 순서대로 검사해 처음 참인 조건의 값을 반환합니다."}, {"name": "IFERROR", "slug": "iferror", "desc": "수식이 오류이면 지정한 값을 반환합니다."}, {"name": "AND", "slug": "and", "desc": "모든 조건이 참이면 TRUE를 반환합니다."}, {"name": "OR", "slug": "or", "desc": "조건 중 하나라도 참이면 TRUE를 반환합니다."}, {"name": "NOT", "slug": "not", "desc": "논리값의 반대 값을 반환합니다."}, {"name": "VLOOKUP", "slug": "vlookup", "desc": "표의 첫 열에서 값을 찾아 같은 행의 다른 열 값을 반환합니다."}, {"name": "HLOOKUP", "slug": "hlookup", "desc": "표의 첫 행에서 값을 찾아 같은 열의 다른 행 값을 반환합니다."}, {"name": "XLOOKUP", "slug": "xlookup", "desc": "범위에서 값을 찾아 대응하는 다른 범위의 값을 반환합니다."}, {"name": "INDEX", "slug": "index", "desc": "범위에서 지정한 행·열 위치의 값을 반환합니다."}, {"name": "MATCH", "slug": "match", "desc": "범위에서 값의 상대 위치를 반환합니다."}, {"name": "LEFT", "slug": "left", "desc": "텍스트 왼쪽부터 지정한 문자 수만큼 반환합니다."}, {"name": "RIGHT", "slug": "right", "desc": "텍스트 오른쪽부터 지정한 문자 수만큼 반환합니다."}, {"name": "MID", "slug": "mid", "desc": "텍스트의 지정 위치부터 지정한 문자 수만큼 반환합니다."}, {"name": "LEN", "slug": "len", "desc": "텍스트의 문자 수를 반환합니다."}, {"name": "TRIM", "slug": "trim", "desc": "텍스트 앞뒤 공백을 제거하고 단어 사이 공백을 하나로 줄입니다."}, {"name": "CONCAT", "slug": "concat", "desc": "여러 텍스트와 범위를 하나의 텍스트로 합칩니다."}, {"name": "TEXT", "slug": "text", "desc": "숫자나 날짜를 지정한 서식의 텍스트로 변환합니다."}, {"name": "ROUND", "slug": "round", "desc": "숫자를 지정한 자릿수로 반올림합니다."}, {"name": "TODAY", "slug": "today", "desc": "오늘 날짜를 반환합니다."}, {"name": "DATE", "slug": "date", "desc": "연·월·일 숫자로 날짜 값을 만듭니다."}, {"name": "DATEDIF", "slug": "datedif", "desc": "두 날짜 사이의 연·월·일 차이를 구합니다."}];
+(function(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const get=t=>parts.find(p=>p.type===t).value;
+ const seed=parseInt(get('year')+get('month')+get('day'),10);
+ const fn=FUNCTIONS[seed%FUNCTIONS.length];
+ document.getElementById('todayFn').innerHTML='<a href="'+fn.slug+'/" style="font-weight:700;font-size:17px">'+fn.name+'</a><div style="font-size:14px">'+fn.desc+'</div>';
+})();
+function filter(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const cat=document.getElementById('cat').value;
+ const level=document.getElementById('level').value;
+ let visible=0;
+ document.querySelectorAll('.fn').forEach(el=>{
+  const show=(!q||el.dataset.search.includes(q))&&(!cat||el.dataset.category===cat)&&(!level||el.dataset.level===level);
+  el.style.display=show?'block':'none';
+  if(show)visible++;
+ });
+ document.getElementById('empty').style.display=visible?'none':'block';
+}
+['q','cat','level'].forEach(id=>document.getElementById(id).addEventListener('input',filter));
+</script>
+</body>
+</html>
