@@ -36,9 +36,19 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;bac
 .fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
 button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
 .empty{display:none;text-align:center;padding:32px 16px;color:#333}
+details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+.sheetwrap{overflow-x:auto;margin:12px 0}
+table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
+table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
+table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{font-size:16px}
 @media(max-width:640px){.controls{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+<script>var TSV={};</script>
 </head>
 <body>
 <div class="wrap">
@@ -48,14 +58,34 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 <p><span class="badge">찾기/참조</span><span class="badge">중급</span><span class="badge">모든 버전</span></p>
 <h2>함수 구문</h2>
 <pre><code id="syntax">=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('syntax').textContent);this.textContent='복사됨'">수식 복사</button>
+<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
 <h2>인수 설명</h2>
 <p>lookup_value: 찾을 값, table_array: 표 범위, col_index_num: 반환할 열 번호, range_lookup: FALSE면 정확히 일치</p>
-<h2>사용 예제</h2>
-<p>예제 데이터: A열: A,B,C / B열: 100,200,300</p>
-<pre><code id="example">=VLOOKUP(&quot;B&quot;,A1:B3,2,FALSE)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('example').textContent);this.textContent='복사됨'">예제 수식 복사</button>
-<p>계산 결과: <strong>200</strong></p>
+<h2>예제</h2><details open>
+<summary>기본 예제 — 코드로 값 찾기</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>코드</td><td>값</td></tr><tr><td class="rownum">2</td><td>A</td><td>100</td></tr><tr><td class="rownum">3</td><td>B</td><td>200</td></tr><tr><td class="rownum">4</td><td>C</td><td>300</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="basic-formula">=VLOOKUP(&quot;B&quot;,A2:B4,2,FALSE)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>200</strong></p>
+<p>코드 B의 값 200을 반환합니다.</p>
+<script>TSV['basic']="코드\t값\nA\t100\nB\t200\nC\t300";</script>
+</details><details>
+<summary>실무 예제 · 구매 — 품목코드로 단가 조회</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rownum">1</td><td>품목코드</td><td>품목명</td><td>단가</td></tr><tr><td class="rownum">2</td><td>P-001</td><td>볼트 M8</td><td>120</td></tr><tr><td class="rownum">3</td><td>P-002</td><td>너트 M8</td><td>80</td></tr><tr><td class="rownum">4</td><td>P-003</td><td>와셔 M8</td><td>45</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="practical-formula">=VLOOKUP(&quot;P-002&quot;,A2:C4,3,FALSE)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>80</strong></p>
+<p>품목코드 P-002의 단가는 80원입니다.</p>
+<script>TSV['practical']="품목코드\t품목명\t단가\nP-001\t볼트 M8\t120\nP-002\t너트 M8\t80\nP-003\t와셔 M8\t45";</script>
+</details>
 <h2>실무 활용 사례</h2>
 <p>구매: 품목 코드로 단가 조회</p>
 <h2>자주 발생하는 오류·주의사항</h2>
@@ -67,5 +97,10 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 
 </main>
 </div>
+<script>
+function copyText(text,btn){
+ navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+}
+</script>
 </body>
 </html>
