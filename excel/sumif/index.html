@@ -36,9 +36,19 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;bac
 .fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
 button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
 .empty{display:none;text-align:center;padding:32px 16px;color:#333}
+details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+.sheetwrap{overflow-x:auto;margin:12px 0}
+table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
+table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
+table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{font-size:16px}
 @media(max-width:640px){.controls{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+<script>var TSV={};</script>
 </head>
 <body>
 <div class="wrap">
@@ -48,14 +58,34 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 <p><span class="badge">수학/통계</span><span class="badge">초급</span><span class="badge">모든 버전</span></p>
 <h2>함수 구문</h2>
 <pre><code id="syntax">=SUMIF(range, criteria, [sum_range])</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('syntax').textContent);this.textContent='복사됨'">수식 복사</button>
+<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
 <h2>인수 설명</h2>
 <p>range: 조건 검사 범위, criteria: 조건, sum_range: 실제 합산 범위(생략 시 range)</p>
-<h2>사용 예제</h2>
-<p>예제 데이터: A열: 영업,구매,영업 / B열: 100,50,200</p>
-<pre><code id="example">=SUMIF(A1:A3,&quot;영업&quot;,B1:B3)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('example').textContent);this.textContent='복사됨'">예제 수식 복사</button>
-<p>계산 결과: <strong>300</strong></p>
+<h2>예제</h2><details open>
+<summary>기본 예제 — 조건에 맞는 행의 금액 합계</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>부서</td><td>금액</td></tr><tr><td class="rownum">2</td><td>영업</td><td>100</td></tr><tr><td class="rownum">3</td><td>구매</td><td>50</td></tr><tr><td class="rownum">4</td><td>영업</td><td>200</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="basic-formula">=SUMIF(A2:A4,&quot;영업&quot;,B2:B4)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>300</strong></p>
+<p>영업 행의 금액 100과 200을 더합니다.</p>
+<script>TSV['basic']="부서\t금액\n영업\t100\n구매\t50\n영업\t200";</script>
+</details><details>
+<summary>실무 예제 · 회계 — 법인카드 사용액 중 식비 합계</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>항목</td><td>금액</td></tr><tr><td class="rownum">2</td><td>식비</td><td>45000</td></tr><tr><td class="rownum">3</td><td>교통비</td><td>12000</td></tr><tr><td class="rownum">4</td><td>식비</td><td>38000</td></tr><tr><td class="rownum">5</td><td>소모품</td><td>27000</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="practical-formula">=SUMIF(A2:A5,&quot;식비&quot;,B2:B5)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>83000</strong></p>
+<p>식비 항목 합계는 83,000원입니다.</p>
+<script>TSV['practical']="항목\t금액\n식비\t45000\n교통비\t12000\n식비\t38000\n소모품\t27000";</script>
+</details>
 <h2>실무 활용 사례</h2>
 <p>회계: 특정 부서 비용 합계</p>
 <h2>자주 발생하는 오류·주의사항</h2>
@@ -67,5 +97,10 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 
 </main>
 </div>
+<script>
+function copyText(text,btn){
+ navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+}
+</script>
 </body>
 </html>

@@ -36,9 +36,19 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;bac
 .fn p{font-size:13px;color:#333;line-height:1.6;margin:8px 0 0}
 button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#ccfbf1;color:#000;font-weight:700;cursor:pointer}
 .empty{display:none;text-align:center;padding:32px 16px;color:#333}
+details{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+.sheetwrap{overflow-x:auto;margin:12px 0}
+table.sheet{border-collapse:collapse;font-size:14px;min-width:280px}
+table.sheet th,table.sheet td{border:1px solid #d1d5db;padding:6px 12px;text-align:left;white-space:pre}
+table.sheet th{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+table.sheet td.rownum{background:#e8eef2;color:#374151;text-align:center;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.result{font-size:16px}
 @media(max-width:640px){.controls{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9QT6LLWNXK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QT6LLWNXK');</script>
+<script>var TSV={};</script>
 </head>
 <body>
 <div class="wrap">
@@ -48,14 +58,34 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 <p><span class="badge">논리</span><span class="badge">초급</span><span class="badge">모든 버전</span></p>
 <h2>함수 구문</h2>
 <pre><code id="syntax">=OR(logical1, [logical2], ...)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('syntax').textContent);this.textContent='복사됨'">수식 복사</button>
+<button type="button" onclick="copyText(document.getElementById('syntax').textContent,this)">수식 복사</button>
 <h2>인수 설명</h2>
 <p>logical1: 첫 조건, logical2 이후: 추가 조건</p>
-<h2>사용 예제</h2>
-<p>예제 데이터: A1=75, B1=95</p>
-<pre><code id="example">=OR(A1&gt;=90,B1&gt;=90)</code></pre>
-<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('example').textContent);this.textContent='복사됨'">예제 수식 복사</button>
-<p>계산 결과: <strong>TRUE</strong></p>
+<h2>예제</h2><details open>
+<summary>기본 예제 — 조건 중 하나라도 참인지 확인</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rownum">1</td><td>과목1</td><td>과목2</td></tr><tr><td class="rownum">2</td><td>75</td><td>95</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="basic-formula">=OR(A2&gt;=90,B2&gt;=90)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('basic-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['basic'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>TRUE</strong></p>
+<p>과목2가 90점 이상이므로 TRUE입니다.</p>
+<script>TSV['basic']="과목1\t과목2\n75\t95";</script>
+</details><details>
+<summary>실무 예제 · 인사 — 수당 지급 대상 확인 (야근 또는 휴일근무)</summary>
+<div class="sheetwrap"><table class="sheet"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rownum">1</td><td>이름</td><td>야근시간</td><td>휴일근무</td></tr><tr><td class="rownum">2</td><td>김민수</td><td>0</td><td>Y</td></tr><tr><td class="rownum">3</td><td>이서연</td><td>0</td><td>N</td></tr></table></div>
+<p>사용 수식</p>
+<pre><code id="practical-formula">=OR(B2&gt;0,C2=&quot;Y&quot;)</code></pre>
+<div class="btnrow">
+<button type="button" onclick="copyText(document.getElementById('practical-formula').textContent,this)">수식 복사</button>
+<button type="button" onclick="copyText(TSV['practical'],this)">예제 데이터 복사 (엑셀 붙여넣기용)</button>
+</div>
+<p class="result">계산 결과: <strong>TRUE</strong></p>
+<p>휴일근무가 Y이므로 수당 지급 대상입니다.</p>
+<script>TSV['practical']="이름\t야근시간\t휴일근무\n김민수\t0\tY\n이서연\t0\tN";</script>
+</details>
 <h2>실무 활용 사례</h2>
 <p>영업: 매출 또는 신규 거래처 목표 중 하나 달성 여부</p>
 <h2>자주 발생하는 오류·주의사항</h2>
@@ -67,5 +97,10 @@ button{padding:9px 14px;border-radius:10px;border:2px solid #0f766e;background:#
 
 </main>
 </div>
+<script>
+function copyText(text,btn){
+ navigator.clipboard.writeText(text).then(function(){btn.textContent='복사됨';});
+}
+</script>
 </body>
 </html>
